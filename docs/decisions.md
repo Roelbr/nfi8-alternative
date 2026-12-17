@@ -1,0 +1,31 @@
+# Decision log
+
+What was decided, when and why. The newest entry is at the bottom. A decision is only changed by a
+later row that says so.
+
+| Date | Decision | Why | Evidence |
+|---|---|---|---|
+| 2026-11-30 | Run NFI8 in **dry-run** on Hyperliquid with freqtrade-ultimate; NFI8 updates itself daily at **10:15** (update mode "commits"). | Freqtrade Ultimate handles Hyperliquid's strict rate limits; NFI8 gets several commits a day, and its releases are months old. | [Freqtrade Ultimate](freqtrade-ultimate.md) |
+| 2026-12-04 | No second (trend-following) bot next to NFI8. | The trend bot is uncorrelated with NFI8 but loses money (PF 0.82); every allocation lowers the return. | BT-01 |
+| 2026-12-04 | Risk rules: max ~2 % of capital per trade and 20 % in total, later loosened. Chose **S6-2x**: stake 1 500, no DCA, 2x, doom stops 0.40. | Default NFI8 has no stop at all (`system_v4_stops_enable = False`) and vetoes config stop-losses; its worst trade cost 12 % of capital. S6-2x: +79.5 % / DD -6.7 % against +177.8 % / -21.1 %. "Less profit, but good risk management, and I sleep better." | BT-02, BT-03, BT-04 |
+| 2026-12-05 | Exchange stop-loss (`stoploss -0.50`, `stoploss_on_exchange`, limit ratio 0.97): **not now, at go-live**. | Backtest effect ~0, the doom stop works. Its value is protection while the bot is down (updates, reboots). | BT-06 |
+| 2026-12-05 | Pairlist override **without FullTradesFilter**. | With 6/6 slots full it empties the whitelist; when a slot freed, ~38 pairs x 5 timeframes were reloaded over REST, giving 200-260 s cycles that delayed doom stops. | log analysis |
+| 2026-12-06 | **Variant D** replaces S6-2x: DCA on, stake unlimited, 2x, doom stops 0.40 (all four), stale exit after 14 days. | Feedback from the NFI developer (iterativ): rebuys, grinding and de-risk belong to NFI's design. The doom stop counts the whole trade against the first entry, so rebuys tighten the price stop but never raise the USDC loss. D: +98.6 % / -9.5 % against S6-2x +77.5 % / -6.7 %, and better out-of-sample. | BT-07 |
+| 2026-12-07 | Keep NFI8 on daily commits, not releases; **check the parameters after every update** (daily automated read-only check). | The user wants the continuous fixes; the check catches parameters that an update renamed or removed. | — |
+| 2026-12-08 | Pairlist **at most the top 40 by volume**. | Liquidity and stop fills; fewer small-cap pump-and-dump coins (APE/FARTCOIN type); all backtests used 40 pairs. | — |
+| 2026-12-11 | Budget at most **1 000 USD, phased:** 500 first, 1 000 after 4-6 weeks / ~30 trades if the criteria are met. Emergency brake: evaluate at -20 %, pause entries at -30 % of the deposit. | 500 is the smallest amount at which NFI8's rebuys still work on Hyperliquid. Stress test: plan for -25 to -35 % in a bad period. | BT-09 |
+| 2026-12-12 | Tag 120 (grind mode): **drop it at go-live** unless NFI fixes it. | Grind mode is not covered by the doom stops and leaves a stub that can block a slot for a long time. | APE trade, code reading |
+| 2026-12-13 | No change after NFI v18.1.46 turned the stale exit off by default. | The stale exit rarely fires (it needs a quiet market) and did not catch the big losers. Re-test it before going live. | BT-07 (C) |
+| 2026-12-14 | **Keep the top 40** (tested against the top 20). | Top 20 lowers drawdown only by leaving capital idle; top 40 was better in 14 of 15 blocks. For less risk, use stake or slots. | BT-10 |
+| 2026-12-15 | Do **not** freeze the NFI8 version, also not at go-live. | Freezing would miss the continuous setup fixes. Cover the restart window with the exchange stop, DB backups and a down alert. | — |
+| 2026-12-17 | **NFI8ExitPlus variant E1** on top of D: profit lock and ATR trailing exit. | NFI8 has no profit protection (a ZEC trade that was +8.7 % on stake could fall back to the doom stop). Preference: fast in and out. E1: doom stops 15 → 8, average loss -432 → -95, DD -22 → -17 %; costs ~11 points in calm markets. | BT-11 |
+
+## Open before going live
+
+- Exchange stop-loss as safety net; DB backup; down alert.
+- Tag 120: re-test as-is / disabled / with `grind_mode_stop_enable`.
+- Re-test the stale exit on and off on the NFI8 version of that moment.
+- Freqtrade upstream fixes 2026.9-2026.11 that matter for live (Hyperliquid partial fills, funding
+  fees, emergency exit) are prepared on the fork but not yet in the image — see
+  [Freqtrade Ultimate](freqtrade-ultimate.md).
+- More capital on E1 only after months of dry-run in which live exits match the backtest.

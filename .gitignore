@@ -1,0 +1,9 @@
+# never commit secrets or data
+*secret*.json
+config-private.json
+.env
+*.sqlite
+*.feather
+backtest/out/
+site/
+__pycache__/

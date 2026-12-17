@@ -1,0 +1,37 @@
+site_name: NFI8 variant
+site_description: My NostalgiaForInfinityX8 variant for Hyperliquid futures, and the log of how it came about.
+repo_url: https://github.com/roelbr/nfi8-variant
+edit_uri: edit/main/docs/
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - content.code.copy
+markdown_extensions:
+  - tables
+  - toc:
+      permalink: true
+  - admonition
+nav:
+  - Home: index.md
+  - Current setup: current-setup.md
+  - Decision log: decisions.md
+  - Backtest register: backtests.md
+  - Studies:
+      - 2026-12-04 Risk rules, S6 and variant D: studies/2026-12-04-risk-rules.md
+      - 2026-12-04 Trend bot next to NFI8: studies/2026-12-04-trend-bot.md
+      - 2026-12-06 Discord post: studies/2026-12-06-discord-post.md
+      - 2026-12-11 Going live, sizing and stress test: studies/2026-12-11-go-live-sizing-stress.md
+      - 2026-12-14 Top 20 vs top 40: studies/2026-12-14-top20-vs-top40.md
+      - 2026-12-17 Profit lock and ATR trail (E1): studies/2026-12-17-exit-plus.md
+  - Journal:
+      - journal/index.md
+      - 2026-11-30 Starting: journal/2026-11-30-start.md
+      - 2026-12-03 First trade and PR: journal/2026-12-03-first-trade-and-pr.md
+      - 2026-12-04 Risk rules: journal/2026-12-04-risk-rules.md
+      - 2026-12-06 Variant D: journal/2026-12-06-variant-d.md
+      - 2026-12-11 Go-live plan: journal/2026-12-11-go-live-plan.md
+      - 2026-12-14 Top 20 vs top 40: journal/2026-12-14-top20-vs-top40.md
+      - 2026-12-17 Exit plus: journal/2026-12-17-exit-plus.md
+  - Freqtrade Ultimate: freqtrade-ultimate.md
+  - Glossary: glossary.md
