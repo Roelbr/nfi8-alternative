@@ -19,6 +19,7 @@ later row that says so.
 | 2026-12-14 | **Keep the top 40** (tested against the top 20). | Top 20 lowers drawdown only by leaving capital idle; top 40 was better in 14 of 15 blocks. For less risk, use stake or slots. | BT-10 |
 | 2026-12-15 | Do **not** freeze the NFI8 version, also not at go-live. | Freezing would miss the continuous setup fixes. Cover the restart window with the exchange stop, DB backups and a down alert. | — |
 | 2026-12-17 | **NFI8ExitPlus variant E1** on top of D: profit lock and ATR trailing exit. | NFI8 has no profit protection (a ZEC trade that was +8.7 % on stake could fall back to the doom stop). Preference: fast in and out. E1: doom stops 15 → 8, average loss -432 → -95, DD -22 → -17 %; costs ~11 points in calm markets. | BT-11 |
+| 2026-12-17 | **Keep the top 40** with E1 (tested against top 60 and top 80). Revisit top 60 later. | E1 makes coins 41-60 profitable (+3 137, 3 of 4 blocks), but drawdown doubles (-11 % → -24 %) in the latest block, beyond the -20 % evaluation threshold for phase 1. Top 80 adds mainly risk (19 doom stops). | BT-12 |
 
 ## Open before going live
 
@@ -28,4 +29,5 @@ later row that says so.
 - Freqtrade upstream fixes 2026.9-2026.11 that matter for live (Hyperliquid partial fills, funding
   fees, emergency exit) are prepared on the fork but not yet in the image — see
   [Freqtrade Ultimate](freqtrade-ultimate.md).
+- Top 60 with E1: reconsider for phase 2, once live E1 exits match the backtest (BT-12).
 - More capital on E1 only after months of dry-run in which live exits match the backtest.
