@@ -44,5 +44,5 @@ v18.1.77 (static list, 1h MTM grid). Only compare variants inside one run.
 | BT-11 | 2026-12-17 | Profit lock + ATR trailing exit on top of D | v18.1.77 | HL 2025-04 → 2026-08 + Binance OOS 2026-08-05 → 12-17 | D, E1, E2, E3, L | D +80.6 % / -22.3 % / 15 dooms; **E1 +103.6 % / -17.2 % / 8 dooms, avg loss -95 vs -432**; OOS D +55.3 %, E1 +43.8 % | **E1 chosen** and deployed | [exit plus](studies/2026-12-17-exit-plus.md) |
 | BT-12 | 2026-12-17 | Top 60 / 80 instead of top 40, now with E1? | v18.1.77 | HL 2025-04 → 2026-08 point-in-time + Binance OOS 2026-08-05 → 12-17 | D and E1 × top 40 / 60 / 80 | HL: E1 top 40 +105.7 % / -11.3 % / 6 dooms, E1 top 60 +145.9 % / -24.2 % / 10 dooms, E1 top 80 +137.3 % / -25.8 % / 19 dooms (gain from one block; last two blocks coins 41-80 lost); OOS E1 +42 % → +72 % | Recommended: top 40 now, top 60 candidate for later (pending) | [top 40 vs 80](studies/2026-12-17-top40-vs-top80.md) |
 
-Reproducible harness for BT-11: [`backtest/`](https://github.com/roelbr/nfi8-variant/tree/main/backtest).
+Reproducible harness for BT-11: [`backtest/`](https://github.com/roelbr/nfi8-alternative/tree/main/backtest).
 Earlier tests used the same set-up with ad-hoc scripts that were not kept.

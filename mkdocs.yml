@@ -1,6 +1,6 @@
-site_name: NFI8 variant
+site_name: NFI8 alternative
 site_description: My NostalgiaForInfinityX8 variant for Hyperliquid futures, and the log of how it came about.
-repo_url: https://github.com/roelbr/nfi8-variant
+repo_url: https://github.com/roelbr/nfi8-alternative
 edit_uri: edit/main/docs/
 theme:
   name: material
