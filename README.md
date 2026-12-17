@@ -1,4 +1,4 @@
-# NFI8 variant
+# NFI8 alternative
 
 My own variant of [NostalgiaForInfinityX8](https://github.com/iterativv/NostalgiaForInfinity) (NFI8)
 for Hyperliquid futures, running on [Freqtrade Ultimate](https://github.com/titouannwtt/freqtrade-ultimate),
@@ -33,12 +33,14 @@ and the log of how it came about. NFI8 itself is not modified: everything goes t
 - Numbers in the docs come from the backtest output; raw results (backtest zips, ~270 MB) are kept
   locally, not in git.
 
-## Website (optional)
+## Website
+
+Published at <https://roelbr.github.io/nfi8-alternative/> by the workflow in
+`.github/workflows/pages.yml` on every push to `main`. Local preview:
 
 ```bash
 pip install mkdocs-material
-mkdocs serve          # preview on http://127.0.0.1:8000
-mkdocs gh-deploy      # publish to GitHub Pages (branch gh-pages)
+mkdocs serve          # http://127.0.0.1:8000
 ```
 
 ## Disclaimer

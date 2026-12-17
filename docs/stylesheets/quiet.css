@@ -4,8 +4,8 @@
   --ink: #1c1c1e;
   --ink-soft: #5b5b60;
   --hair: #e6e4df;
-  --accent: #2f5d62;          /* deep teal: links, active nav, emphasis */
-  --accent-soft: #eef3f3;
+  --accent: #7b2335;          /* bordeaux: links, active nav, emphasis */
+  --accent-soft: #f7eff0;
   --md-default-bg-color: #ffffff;
   --md-default-fg-color: var(--ink);
   --md-default-fg-color--light: var(--ink-soft);
@@ -39,7 +39,7 @@
 .md-typeset h2 { font-size: 1.35em; font-weight: 600; margin-top: 2.6em; }
 .md-typeset h3 { font-size: 1.1em; font-weight: 600; margin-top: 2em; }
 .md-typeset em:only-child { color: var(--ink-soft); }    /* the date line under a title */
-.md-typeset a { text-decoration: none; border-bottom: 1px solid #cfdcdc; }
+.md-typeset a { text-decoration: none; border-bottom: 1px solid #e3c6cb; }
 .md-typeset a:hover { border-bottom-color: var(--accent); }
 .md-typeset .headerlink { border: 0; }
 .md-typeset strong { font-weight: 600; }

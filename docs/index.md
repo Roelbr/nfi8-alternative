@@ -1,4 +1,4 @@
-# NFI8 variant
+# NFI8 alternative
 
 My own variant of [NostalgiaForInfinityX8](https://github.com/iterativv/NostalgiaForInfinity) (NFI8)
 for Hyperliquid futures, and the log of how it came about. NFI8 itself is not modified: everything

@@ -7,3 +7,4 @@ config-private.json
 backtest/out/
 site/
 __pycache__/
+.cache/

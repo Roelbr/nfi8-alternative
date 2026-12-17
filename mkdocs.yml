@@ -1,5 +1,6 @@
 site_name: NFI8 alternative
 site_description: My NostalgiaForInfinityX8 variant for Hyperliquid futures, and the log of how it came about.
+site_url: https://roelbr.github.io/nfi8-alternative/
 repo_url: https://github.com/roelbr/nfi8-alternative
 edit_uri: edit/main/docs/
 theme:
@@ -14,8 +15,8 @@ theme:
   icon:
     repo: fontawesome/brands/github
   features:
-    - navigation.sections
     - navigation.top
+    - navigation.indexes
     - content.code.copy
 plugins:
   - search
