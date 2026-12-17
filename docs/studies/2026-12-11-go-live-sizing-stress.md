@@ -15,11 +15,11 @@ variant D sensible with a budget of at most **1 000 USD**, used in phases?
 - NFI8 works in small pieces: a normal entry is 75 % of a slot, rebuys are 20 %, 10 % and 5 % of
   the first entry, and a grind trade starts at 20 % of a slot.
 
-| Wallet | Per slot | Normal entry | Max loss per trade (doom) | Rebuy steps 20 / 10 / 5 % | Grind entry |
+| Wallet | Per slot | Normal entry | Max loss per trade (doom) | Rebuy steps 20 / 10 / 5 % | Grind entry |
 |---|---|---|---|---|---|
 | 250 USD | ~41 | ~31 | ~12 | ✗ / ✗ / ✗ | 8.3 (tight) |
-| **500 USD** | ~83 | ~62 | **~25 (5 %)** | ✓ / ✗ / ✗ | 16.5 |
-| **1 000 USD** | ~165 | ~124 | **~50 (5 %)** | ✓ / ✓ / ✗ | 33 |
+| **500 USD** | ~83 | ~62 | **~25 (5 %)** | ✓ / ✗ / ✗ | 16.5 |
+| **1 000 USD** | ~165 | ~124 | **~50 (5 %)** | ✓ / ✓ / ✗ | 33 |
 
 ✗ = the step is below the exchange minimum and freqtrade skips it. Below 500 USD almost all
 rebuys disappear, which would test a different strategy than the backtests.
@@ -41,9 +41,9 @@ Hyperliquid data, 2025-04 → 2026-08 (16 months):
 
 | | D, 500 | D, 1 000 | D, 10 000 | Default NFI, 10 000 |
 |---|---|---|---|---|
-| Return (compounded) | +132 % | +118 % | +117 % | +272 % |
-| Max drawdown (incl. open losses) | -16 % | -16 % | -16 % | -24 % |
-| Worst trade (% of start wallet) | -7.9 % | -7.9 % | -7.9 % | -18.2 % |
+| Return (compounded) | +132 % | +118 % | +117 % | +272 % |
+| Max drawdown (incl. open losses) | -16 % | -16 % | -16 % | -24 % |
+| Worst trade (% of start wallet) | -7.9 % | -7.9 % | -7.9 % | -18.2 % |
 | Trades | 339 | 338 | 337 | 328 |
 | Liquidations | 0 | 0 | 0 | **2** |
 
@@ -70,8 +70,8 @@ Binance data is too rosy for this bot.
 
 | | Expectation |
 |---|---|
-| Loss per stop | usually ~25 USD (5 %), in fast crashes 40-55 USD |
-| Largest temporary drawdown | measured -16 % (~80 USD) on Hyperliquid; in a period like April 2024 an *estimated* -25 to -35 % (125-175 USD) |
+| Loss per stop | usually ~25 USD (5 %), in fast crashes 40-55 USD |
+| Largest temporary drawdown | measured -16 % (~80 USD) on Hyperliquid; in a period like April 2024 an *estimated* -25 to -35 % (125-175 USD) |
 | Return | a bad 4-month block can end around 0 or slightly negative; ignore the Binance returns |
 
 ## Decisions

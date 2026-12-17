@@ -12,11 +12,11 @@ goes through its documented `nfi_parameters`, the Freqtrade config and one subcl
 | | Default NFI8 | Our variant |
 |---|---|---|
 | Leverage | 3x | 2x |
-| Stop-loss | none (stops off, config stop-losses vetoed) | doom stops at 40 % of the first entry's margin |
+| Stop-loss | none (stops off, config stop-losses vetoed) | doom stops at 40 % of the first entry's margin |
 | Profit protection | none | profit lock + ATR trailing exit (E1) |
 | DCA / grinding / de-risk | on | on |
 | Pairs | depends on the pairlist | top 40 by volume |
-| Backtest HL 2025-04 → 2026-08 | higher return, deeper drawdown, 2 liquidations (BT-09) | lower return, max drawdown -17 % (BT-11), no liquidations |
+| Backtest HL 2025-04 → 2026-08 | higher return, deeper drawdown, 2 liquidations (BT-09) | lower return, max drawdown -17 % (BT-11), no liquidations |
 
 ## Where to look
 

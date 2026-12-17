@@ -8,10 +8,10 @@ amount: below 500 USD most of NFI8's rebuys are skipped. 38 backtests (BT-09):
 
 | | Variant D | Default NFI8 |
 |---|---|---|
-| Return, Hyperliquid data, 16 months | +117 % | +272 % |
-| Max drawdown | -16 % | -24 % |
+| Return, Hyperliquid data, 16 months | +117 % | +272 % |
+| Max drawdown | -16 % | -24 % |
 | Liquidations | 0 | 2 |
-| Stress test 2022-2026 (Binance), worst DD | -13.9 % | -25 % |
+| Stress test 2022-2026 (Binance), worst DD | -13.9 % | -25 % |
 
 A surprise: on Binance data the same bot looked far better (+421 %). Prices are equal, but the
 volume is not, and NFI8 uses volume indicators. Binance data is only good for comparisons.

@@ -12,9 +12,9 @@ A day of backtests (BT-01 to BT-05):
 
 | | Return | Max DD | Worst trade |
 |---|---|---|---|
-| Default NFI8 | +177.8 % | -21.1 % | 12 % of capital |
-| Strict 2 % rules | +26.5 % | -2.4 % | 1.5 % |
-| **S6-2x** (stake 1 500, no DCA, 2x, doom stops 0.40) | +79.5 % | -6.7 % | 4.3 % |
+| Default NFI8 | +177.8 % | -21.1 % | 12 % of capital |
+| Strict 2 % rules | +26.5 % | -2.4 % | 1.5 % |
+| **S6-2x** (stake 1 500, no DCA, 2x, doom stops 0.40) | +79.5 % | -6.7 % | 4.3 % |
 
 A trend-following bot next to NFI8 was also tested and rejected: uncorrelated, but loss-making.
 

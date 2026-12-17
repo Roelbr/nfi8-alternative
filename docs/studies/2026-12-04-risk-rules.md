@@ -51,11 +51,11 @@
 
 ## Results
 
-| | Total | Max DD (MTM) | Calmar | Sharpe (d) | Worst day | PF | Worst trade | Trades > 2 % of capital |
+| | Total | Max DD (MTM) | Calmar | Sharpe (d) | Worst day | PF | Worst trade | Trades > 2 % of capital |
 |---|---|---|---|---|---|---|---|---|
-| NFI8 baseline | **+177.8 %** | -25.7 % | 4.48 | 1.63 | -25.6 % | 3.27 | -1808 USDC (12.0 % of capital) | **8** |
-| Guard (code) | +20.9 % | -3.2 % | 4.82 | 1.71 | -1.8 % | 2.54 | -210 USDC (2.07 %) | 2 (2.07 %, 2.06 %) |
-| **Config only** | +26.5 % | **-2.4 %** | **8.13** | **1.83** | -1.4 % | 2.83 | -153 USDC (1.48 %) | **0** |
+| NFI8 baseline | **+177.8 %** | -25.7 % | 4.48 | 1.63 | -25.6 % | 3.27 | -1808 USDC (12.0 % of capital) | **8** |
+| Guard (code) | +20.9 % | -3.2 % | 4.82 | 1.71 | -1.8 % | 2.54 | -210 USDC (2.07 %) | 2 (2.07 %, 2.06 %) |
+| **Config only** | +26.5 % | **-2.4 %** | **8.13** | **1.83** | -1.4 % | 2.83 | -153 USDC (1.48 %) | **0** |
 
 - Both rule sets work: the worst trade drops from 12 % of capital to about 1.5-2 %, max drawdown
   from 26 % to 2-3 %, and the 20 % total cap is never binding (max 6 open trades).
@@ -72,11 +72,11 @@ Pre-declared trials, all reported:
 
 | Variant | Per-trade cap | Total | Max DD (MTM) | Calmar | Worst day | Worst trade (% capital) |
 |---|---|---|---|---|---|---|
-| NFI8 baseline | none | +177.8 % | -25.7 % | 4.48 | -25.6 % | 12.0 % |
-| V8 guard (DCA kept, 25 % stop, auto leverage 1.6x) | 8 % | +57.8 % | -11.2 % | 3.66 | -6.1 % | 5.5 % |
-| V5 guard (same, 5 %) | 5 % | +37.7 % | -7.2 % | 3.75 | -3.9 % | 4.0 % |
-| **S6 config only** (stake 1000 at 3x, no DCA, doom stops 0.60) | 6 % | **+78.6 %** | **-6.4 %** | **8.54** | -3.8 % | 4.3 % |
-| Config only 2 % (above) | 2 % | +26.5 % | -2.4 % | 8.13 | -1.4 % | 1.5 % |
+| NFI8 baseline | none | +177.8 % | -25.7 % | 4.48 | -25.6 % | 12.0 % |
+| V8 guard (DCA kept, 25 % stop, auto leverage 1.6x) | 8 % | +57.8 % | -11.2 % | 3.66 | -6.1 % | 5.5 % |
+| V5 guard (same, 5 %) | 5 % | +37.7 % | -7.2 % | 3.75 | -3.9 % | 4.0 % |
+| **S6 config only** (stake 1000 at 3x, no DCA, doom stops 0.60) | 6 % | **+78.6 %** | **-6.4 %** | **8.54** | -3.8 % | 4.3 % |
+| Config only 2 % (above) | 2 % | +26.5 % | -2.4 % | 8.13 | -1.4 % | 1.5 % |
 
 - Keeping DCA but capping it (V5, V8) cuts the tail but lowers efficiency (Calmar ~3.7 vs 4.5):
   NFI8's rebuys/grinding add return with disproportionate tail risk.
@@ -97,8 +97,8 @@ Tested (S6 2x: stake 1500, leverage 2.0 everywhere, doom thresholds 0.40):
 
 | | Total | Max DD | Calmar | Worst day | Worst trade (% capital) |
 |---|---|---|---|---|---|
-| S6 3x, stake 1000, 0.60 | +78.6 % | -6.4 % | 8.54 | -3.8 % | 4.3 % |
-| **S6 2x, stake 1500, 0.40** | **+79.5 %** | -6.4 % | **8.63** | -3.8 % | 4.3 % |
+| S6 3x, stake 1000, 0.60 | +78.6 % | -6.4 % | 8.54 | -3.8 % | 4.3 % |
+| **S6 2x, stake 1500, 0.40** | **+79.5 %** | -6.4 % | **8.63** | -3.8 % | 4.3 % |
 
 Same trades and same 20 % price stop, so the results are practically identical; the 2x version moves
 liquidation from ~-31 % to ~-48 %, far beyond the stop. **Recommended setting.** Trade-off: 6 x 1500 =
@@ -120,8 +120,8 @@ The equity script skipped every order because backtest exports carry `amount`, n
 
 | 2025-04 -> 2026-08 | Total | Max DD (MTM) | Calmar | Worst trade (USDC) |
 |---|---|---|---|---|
-| NFI8 baseline | +177.8 % | -21.1 % | 5.47 | -1808 |
-| S6 2x | +79.5 % | -6.7 % | 8.21 | -458 |
+| NFI8 baseline | +177.8 % | -21.1 % | 5.47 | -1808 |
+| S6 2x | +79.5 % | -6.7 % | 8.21 | -458 |
 
 Conclusions unchanged: S6 2x cuts drawdown by ~3x and the worst trade by ~4x for ~45 % of the return.
 
@@ -133,8 +133,8 @@ same fee 0.00045, one run without chunking. Market: BTC -17.6 % (peak-to-trough 
 
 | | Total | Max DD (MTM) | Calmar | Stop exits | Worst trade (USDC) |
 |---|---|---|---|---|---|
-| NFI8 baseline | **+50.8 %** | -3.9 % | 62.6 | 0 | +4 |
-| S6 2x | +23.5 % | -3.7 % | 23.9 | 1 (KAITO -152) | -152 |
+| NFI8 baseline | **+50.8 %** | -3.9 % | 62.6 | 0 | +4 |
+| S6 2x | +23.5 % | -3.7 % | 23.9 | 1 (KAITO -152) | -152 |
 
 No tail event occurred in this window: baseline DCA rescued every dip (KAITO was rebought and closed
 in profit before it fell a further 48 %), so the rules cost half the return without lowering the
@@ -158,16 +158,16 @@ Variants on a frozen copy of v18.0.388, same pairs/fees/chunks as above:
 
 | 2025-04 -> 2026-08 | Total | Max DD (MTM) | Calmar | Worst trade | Sum of losses |
 |---|---|---|---|---|---|
-| A default | +176.6 % | -21.2 % | 5.40 | -1793 | -7817 |
-| B S6-2x | +77.5 % | -6.7 % | 7.98 | -458 | -4335 |
-| C stale 14 d | +168.3 % | -19.6 % | 5.60 | -1722 | -8221 |
-| **D DCA + doom 0.40 + 2x** | **+98.6 %** | **-9.5 %** | 7.07 | **-758** | -5353 |
+| A default | +176.6 % | -21.2 % | 5.40 | -1793 | -7817 |
+| B S6-2x | +77.5 % | -6.7 % | 7.98 | -458 | -4335 |
+| C stale 14 d | +168.3 % | -19.6 % | 5.60 | -1722 | -8221 |
+| **D DCA + doom 0.40 + 2x** | **+98.6 %** | **-9.5 %** | 7.07 | **-758** | -5353 |
 
 | 2026-08-05 -> 2026-12-04 (Binance data) | Total | Max DD (MTM) | Worst trade |
 |---|---|---|---|
-| A default | +50.2 % | -3.9 % | +4 (no losers) |
-| B S6-2x | +23.2 % | -3.7 % | -152 |
-| D | +31.2 % | -2.7 % | +3 (no losers) |
+| A default | +50.2 % | -3.9 % | +4 (no losers) |
+| B S6-2x | +23.2 % | -3.7 % | -152 |
+| D | +31.2 % | -2.7 % | +3 (no losers) |
 
 - Today's NFI updates did not change the big losers (FARTCOIN -1793, HYPE -1575, VIRTUAL -1207).
 - Stale 14 d (C) does not catch them: they happen in volatile markets, so the "quiet market"

@@ -4,9 +4,26 @@ repo_url: https://github.com/roelbr/nfi8-alternative
 edit_uri: edit/main/docs/
 theme:
   name: material
+  palette:
+    scheme: default
+    primary: custom
+    accent: custom
+  font:
+    text: Inter
+    code: JetBrains Mono
+  icon:
+    repo: fontawesome/brands/github
   features:
     - navigation.sections
+    - navigation.top
     - content.code.copy
+plugins:
+  - search
+  - privacy          # fonts are downloaded at build time and served from the site itself
+extra_css:
+  - stylesheets/quiet.css
+extra:
+  generator: false
 markdown_extensions:
   - tables
   - toc:
