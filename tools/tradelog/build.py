@@ -499,7 +499,7 @@ def index(facts):
         usdc = "–" if f["is_open"] else f"{f['profit_abs']:+.2f}"
         cls = "pos" if (f["profit_abs"] or 0) > 0 else "neg"
         L.append(f'| <img class="tl-icon" src="../assets/coins/{f["coin"]}.svg" alt=""> [{f["coin"]}]({f["id"]:03d}-{f["coin"].lower()}.md) | {f["id"]} '
-                 f'| {f["side"]} | {mode.replace(" (short)", "")} ({" ".join(map(str, f["tags"]))}) | {when(f["open"])} '
+                 f'| {f["side"]} ({f["leverage"]:g}x) | {mode.replace(" (short)", "")} ({" ".join(map(str, f["tags"]))}) | {when(f["open"])} '
                  f'| {dur(f["open"], f["close"] or pd.Timestamp.now(tz="UTC"))} | {res} | <span class="{cls}">{usdc}</span> | {title} |')
     L += ["", "</div>", "", "*Result = price move against the average entry; USDC = profit on the stake at the trade's leverage, after fees.*", ""]
     return "\n".join(L)
