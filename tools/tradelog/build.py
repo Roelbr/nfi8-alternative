@@ -484,14 +484,14 @@ def index(facts):
     L = ["---", "hide:", "  - navigation", "  - toc", "---", "", "# Trade log", "",
          "Every trade of the bot, with the same structure: why it was taken, the market, how it went, how it ended and"
          " what could be better. The bot runs in **dry-run** (paper money) on Hyperliquid futures.", "",
-         "| Trades | Won | Total | Average | Avg result | Avg on stake | Avg duration | Best | Worst | Doom stops | Open now |",
-         "|---|---|---|---|---|---|---|---|---|---|---|",
-         f"| {len(closed)} | {len(wins)} ({100 * len(wins) / max(len(closed), 1):.0f} %) | {tot:+.2f} USDC | {tot / max(len(closed), 1):+.2f} |"
-         f" {pct(avg_move, 2)} | {pct(avg_stake, 2)} | {avg_dur} |"
+         "| Trades | Won | Total (USDC) | Average | Best | Worst | Doom stops | Open now |", "|---|---|---|---|---|---|---|---|",
+         f"| {len(closed)} | {len(wins)} ({100 * len(wins) / n:.0f} %) | {tot:+.2f} | {tot / n:+.2f} |"
          f" {max((f['profit_abs'] for f in closed), default=0):+.2f} | {min((f['profit_abs'] for f in closed), default=0):+.2f} | {len(doom)} | {len(opn)} |", "",
+         "| Avg result (price) | Avg on stake | Avg duration |", "|---|---|---|",
+         f"| {pct(avg_move, 2)} | {pct(avg_stake, 2)} | {avg_dur} |", "",
          "*Avg result = average price move against the average entry; avg on stake = the same at the trade's leverage.*", "",
          '<div class="tl-index" markdown>', "",
-         "| Coin | # | Side | Mode (tag) | Opened (UTC) | Duration | Result | USDC | Exit |", "|---|---|---|---|---|---|---|---|---|"]
+         "| Coin | # | Side · mode (tag) | Opened (UTC) | Duration | Result | USDC | Exit |", "|---|---|---|---|---|---|---|---|"]
     for f in sorted(facts, key=lambda x: x["open"], reverse=True):
         mode, _ = mode_of(f["tags"][0]) if f["tags"] else ("?", "")
         title = "open" if f["is_open"] else explain_exit(f["exit_reason"] or "")[0]
@@ -499,7 +499,7 @@ def index(facts):
         usdc = "–" if f["is_open"] else f"{f['profit_abs']:+.2f}"
         cls = "pos" if (f["profit_abs"] or 0) > 0 else "neg"
         L.append(f'| <img class="tl-icon" src="../assets/coins/{f["coin"]}.svg" alt=""> [{f["coin"]}]({f["id"]:03d}-{f["coin"].lower()}.md) | {f["id"]} '
-                 f'| {f["side"]} | {mode.replace(" (short)", "")} ({" ".join(map(str, f["tags"]))}) | {when(f["open"])} '
+                 f'| {f["side"]} · {mode.replace(" (short)", "").replace(" mode", "")} ({" ".join(map(str, f["tags"]))}) | {when(f["open"])} '
                  f'| {dur(f["open"], f["close"] or pd.Timestamp.now(tz="UTC"))} | {res} | <span class="{cls}">{usdc}</span> | {title} |')
     L += ["", "</div>", "", "*Result = price move against the average entry; USDC = profit on the stake at the trade's leverage, after fees.*", ""]
     return "\n".join(L)
