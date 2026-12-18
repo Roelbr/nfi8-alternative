@@ -13,7 +13,10 @@ chmod 777 "$WORK/data" "$WORK/ind" "$REPO/data/tradelog" "$REPO/docs/tradelog" 2
 
 # 1. read-only copy of the trade DB (the bot keeps it open in WAL mode)
 for e in "" -wal -shm; do [ -f "$DB$e" ] && sudo cp "$DB$e" "$WORK/db$e"; done
-sudo chown "$(id -u)" "$WORK"/db*; chmod 644 "$WORK"/db*
+sudo chown "$(id -u)" "$WORK"/db*
+# fold the WAL into the copy so the container can read it without write access
+python3 -c "import sqlite3,sys; c=sqlite3.connect(sys.argv[1]); c.execute('pragma wal_checkpoint(TRUNCATE)'); c.execute('pragma journal_mode=DELETE'); c.close()" "$WORK/db"
+chmod 644 "$WORK/db"
 cp "$BOT_DIR/NostalgiaForInfinityX8.py" "$WORK/nfi/"
 
 # 2. coins that need (new) facts: open trades and closed trades without a facts file

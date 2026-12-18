@@ -69,3 +69,11 @@ Exit reason in the bot: `exit_long_rebuy_stoploss_doom_m ( 63 )`
 **Possible improvements for NFI8**
 
 - The trade was never in profit, so no exit could have saved it; the question is the entry. Check whether this condition should be blocked in this market (trend filter, BTC filter).
+
+**Notes**
+
+The only doom stop so far. STABLE was extremely volatile (hourly ATR 6.7 %, about eight times
+BTC's) and never went into profit: it fell about 21 % in eight hours. No exit rule can save a
+trade like this; only a stricter entry or pairlist filter on volatility could have kept the bot
+out. This trade was one reason to keep the pairlist at the top 40 by volume
+([decision log](../decisions.md)).
