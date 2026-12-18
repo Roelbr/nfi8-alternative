@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap");
 /* Quiet theme: white space, one accent colour, careful typography. */
 [data-md-color-scheme="default"], :root {
   --ink: #1c1c1e;
@@ -93,3 +93,57 @@
 .md-typeset .tl-index table:not([class]) { font-size: 0.72rem; }
 .md-typeset .tl-index table td:nth-child(-n+3), .md-typeset .tl-index table td:nth-child(n+5):nth-child(-n+8) { white-space: nowrap; }
 .md-typeset .tl-index table td:first-child a { margin-left: 0.3em; }
+
+/* ---------------------------------------------------------------------------------------------
+   Reading typography in the spirit of Medium: one centred column of about 680 px, a large serif
+   for the text, bold sans-serif headings, generous space between paragraphs. (Medium's own fonts,
+   Charter and Söhne, are licensed; Source Serif 4 and Inter stand in for them.)
+   ------------------------------------------------------------------------------------------- */
+:root { --read: #242424; --read-soft: #6b6b6b; }
+
+/* the sidebar title ("NFI8 alternative" above Home) has no function on wide screens */
+@media screen and (min-width: 76.25em) {
+  .md-sidebar--primary .md-nav--primary > .md-nav__title { display: none; }
+}
+
+.md-content__inner { max-width: 680px; }
+.md-typeset {
+  font-family: "Source Serif 4", Charter, Georgia, Cambria, "Times New Roman", serif;
+  font-size: 20px; line-height: 32px; letter-spacing: -0.003em; color: var(--read);
+}
+.md-typeset p, .md-typeset ul, .md-typeset ol { margin: 0 0 1.45em; }
+.md-typeset li { margin-bottom: 0.45em; }
+.md-typeset h1, .md-typeset h2, .md-typeset h3, .md-typeset h4 {
+  font-family: var(--md-text-font-family), "Helvetica Neue", Arial, sans-serif;
+  color: var(--read); font-weight: 700; letter-spacing: -0.016em;
+}
+.md-typeset h1 { font-size: 42px; line-height: 52px; margin: 0 0 0.6em; letter-spacing: -0.011em; }
+.md-typeset h2 { font-size: 24px; line-height: 30px; margin: 1.9em 0 0.5em; }
+.md-typeset h3 { font-size: 20px; line-height: 26px; margin: 1.6em 0 0.4em; }
+.md-typeset h1 + p > em:only-child, .md-typeset em:only-child {
+  font-family: var(--md-text-font-family), sans-serif; font-style: normal; font-size: 15px; color: var(--read-soft);
+}
+.md-typeset strong { font-weight: 600; }
+.md-typeset a { color: inherit; border-bottom: 0; text-decoration: underline; text-decoration-color: #c9a3aa;
+  text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.md-typeset a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+.md-typeset blockquote { border-left: 3px solid var(--read); color: var(--read); font-style: italic;
+  padding-left: 1.2em; margin-left: -1.3em; }
+.md-typeset blockquote strong { font-style: normal; }
+.md-typeset code { font-size: 0.8em; padding: 0.1em 0.3em; border-radius: 3px; }
+.md-typeset hr { margin: 2.5em auto; width: 6em; border-bottom: 0; text-align: center; }
+.md-typeset hr::before { content: "· · ·"; letter-spacing: 1em; color: var(--read); font-size: 28px; }
+
+/* everything that is data stays in the sans-serif, smaller */
+.md-typeset table:not([class]), .md-typeset .tl-legend, .md-typeset .tl-chart text {
+  font-family: var(--md-text-font-family), sans-serif; letter-spacing: 0; line-height: 1.5;
+}
+.md-typeset table:not([class]) { font-size: 14px; }
+.md-typeset table:not([class]) th { font-size: 13px; }
+.md-typeset .tl-index table:not([class]) { font-size: 13px; }
+.md-typeset .tl-legend { font-size: 13px; }
+.md-typeset__scrollwrap { margin: 2em 0; }
+
+/* navigation and right-hand contents: small and quiet */
+.md-nav { font-size: 14px; }
+.md-sidebar--secondary { font-size: 13px; }
