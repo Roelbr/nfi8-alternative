@@ -8,9 +8,11 @@ hide:
 
 Every trade of the bot, with the same structure: why it was taken, the market, how it went, how it ended and what could be better. The bot runs in **dry-run** (paper money) on Hyperliquid futures.
 
-| Trades | Won | Total | Average | Best | Worst | Doom stops | Open now |
-|---|---|---|---|---|---|---|---|
-| 22 | 21 (95 %) | +293.93 USDC | +13.36 | +80.57 | -161.27 | 1 | 0 |
+| Trades | Won | Total | Average | Avg result | Avg on stake | Avg duration | Best | Worst | Doom stops | Open now |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 22 | 21 (95 %) | +293.93 USDC | +13.36 | +0.11 % | +0.44 % | 14.2 h | +80.57 | -161.27 | 1 | 0 |
+
+*Avg result = average price move against the average entry; avg on stake = the same at the trade's leverage.*
 
 <div class="tl-index" markdown>
 

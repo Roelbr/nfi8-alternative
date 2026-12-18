@@ -476,12 +476,20 @@ def index(facts):
     tot = sum(f["profit_abs"] or 0 for f in closed)
     wins = [f for f in closed if (f["profit_abs"] or 0) > 0]
     doom = [f for f in closed if "doom" in (f["exit_reason"] or "")]
+    n = max(len(closed), 1)
+    avg_stake = sum(f["profit_pct"] or 0 for f in closed) / n
+    avg_move = sum((f["profit_pct"] or 0) / f["leverage"] for f in closed) / n
+    secs = [(pd.Timestamp(f["close"]) - pd.Timestamp(f["open"])).total_seconds() for f in closed]
+    avg_dur = dur(pd.Timestamp(0, tz="UTC"), pd.Timestamp(0, tz="UTC") + pd.Timedelta(seconds=sum(secs) / n)) if secs else "–"
     L = ["---", "hide:", "  - navigation", "  - toc", "---", "", "# Trade log", "",
          "Every trade of the bot, with the same structure: why it was taken, the market, how it went, how it ended and"
          " what could be better. The bot runs in **dry-run** (paper money) on Hyperliquid futures.", "",
-         "| Trades | Won | Total | Average | Best | Worst | Doom stops | Open now |", "|---|---|---|---|---|---|---|---|",
+         "| Trades | Won | Total | Average | Avg result | Avg on stake | Avg duration | Best | Worst | Doom stops | Open now |",
+         "|---|---|---|---|---|---|---|---|---|---|---|",
          f"| {len(closed)} | {len(wins)} ({100 * len(wins) / max(len(closed), 1):.0f} %) | {tot:+.2f} USDC | {tot / max(len(closed), 1):+.2f} |"
+         f" {pct(avg_move, 2)} | {pct(avg_stake, 2)} | {avg_dur} |"
          f" {max((f['profit_abs'] for f in closed), default=0):+.2f} | {min((f['profit_abs'] for f in closed), default=0):+.2f} | {len(doom)} | {len(opn)} |", "",
+         "*Avg result = average price move against the average entry; avg on stake = the same at the trade's leverage.*", "",
          '<div class="tl-index" markdown>', "",
          "| Coin | # | Side | Mode (tag) | Opened (UTC) | Duration | Result | USDC | Exit |", "|---|---|---|---|---|---|---|---|---|"]
     for f in sorted(facts, key=lambda x: x["open"], reverse=True):
