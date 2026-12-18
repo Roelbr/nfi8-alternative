@@ -1,7 +1,8 @@
 """NFI8ExitPlus: NostalgiaForInfinityX8 with a profit lock and an ATR trailing exit.
 
-NFI8 has no profit protection: a trade that was well in profit can fall back
-to the doom stop. This subclass adds, on top of every NFI8 exit:
+NFI8's own profit trail (exit_profit_target) is loose: it sells only after the
+profit has fallen 2-7.5 % (price) from its peak. This subclass adds a tighter
+exit on top of every NFI8 exit:
 
 1. Activation: once the best closed 5m candle since the last entry is at least
    ``activation`` above the average entry (price move, unleveraged), the trade

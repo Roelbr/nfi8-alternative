@@ -18,8 +18,9 @@ later row that says so.
 | 2026-12-13 | No change after NFI v18.1.46 turned the stale exit off by default. | The stale exit rarely fires (it needs a quiet market) and did not catch the big losers. Re-test it before going live. | BT-07 (C) |
 | 2026-12-14 | **Keep the top 40** (tested against the top 20). | Top 20 lowers drawdown only by leaving capital idle; top 40 was better in 14 of 15 blocks. For less risk, use stake or slots. | BT-10 |
 | 2026-12-15 | Do **not** freeze the NFI8 version, also not at go-live. | Freezing would miss the continuous setup fixes. Cover the restart window with the exchange stop, DB backups and a down alert. | — |
-| 2026-12-17 | **NFI8ExitPlus variant E1** on top of D: profit lock and ATR trailing exit. | NFI8 has no profit protection (a ZEC trade that was +8.7 % on stake could fall back to the doom stop). Preference: fast in and out. E1: doom stops 15 → 8, average loss -432 → -95, DD -22 → -17 %; costs ~11 points in calm markets. | BT-11 |
+| 2026-12-17 | **NFI8ExitPlus variant E1** on top of D: profit lock and ATR trailing exit. | NFI8's own profit trail gives back a lot (a ZEC trade at +4.4 % would only be sold around +1.9 %). Preference: fast in and out. E1: doom stops 15 → 8, average loss -432 → -95, DD -22 → -17 %; costs ~11 points in calm markets. | BT-11 |
 | 2026-12-17 | **Keep the top 40** with E1 (tested against top 60 and top 80). Revisit top 60 later. | E1 makes coins 41-60 profitable (+3 137, 3 of 4 blocks), but drawdown doubles (-11 % → -24 %) in the latest block, beyond the -20 % evaluation threshold for phase 1. Top 80 adds mainly risk (19 doom stops). | BT-12 |
+| 2026-12-18 | **Correction:** NFI8 does have a profit trail (`exit_profit_target`, exits `exit_profit_*_t_*_m`), loose (2-7.5 % give-back). The earlier claim "no profit protection" was wrong. | Found while building the trade log. E1 stays: all backtests ran the real NFI8 code, so D already included NFI8's trail and E1's measured gain is real. | Code: `exit_profit_target`, live exits |
 
 ## Open before going live
 
