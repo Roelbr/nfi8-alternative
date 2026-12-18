@@ -147,3 +147,20 @@
 /* navigation and right-hand contents: small and quiet */
 .md-nav { font-size: 14px; }
 .md-sidebar--secondary { font-size: 13px; }
+
+/* Trade log overview: full width, no sidebars (hidden via front matter) */
+.md-content__inner:has(.tl-index) { max-width: 1120px; }
+.md-content__inner:has(.tl-index) > p { max-width: 680px; }
+
+/* Small screens: Medium-like sizes for phones */
+@media screen and (max-width: 44.9375em) {
+  .md-typeset { font-size: 18px; line-height: 28px; }
+  .md-typeset h1 { font-size: 32px; line-height: 40px; }
+  .md-typeset h2 { font-size: 22px; line-height: 28px; }
+  .md-typeset blockquote { margin-left: 0; }
+  .md-main__inner { margin-top: 1.2rem; }
+  .md-content__inner { margin-left: 1.1rem; margin-right: 1.1rem; }
+  .md-typeset table:not([class]) td, .md-typeset table:not([class]) th { min-width: 5.5em; }
+  .md-typeset table:not([class]) td:last-child { min-width: 12em; }
+  .md-typeset table:not([class]) { font-size: 13px; }
+}

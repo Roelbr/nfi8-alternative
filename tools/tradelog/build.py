@@ -476,7 +476,7 @@ def index(facts):
     tot = sum(f["profit_abs"] or 0 for f in closed)
     wins = [f for f in closed if (f["profit_abs"] or 0) > 0]
     doom = [f for f in closed if "doom" in (f["exit_reason"] or "")]
-    L = ["# Trade log", "",
+    L = ["---", "hide:", "  - navigation", "  - toc", "---", "", "# Trade log", "",
          "Every trade of the bot, with the same structure: why it was taken, the market, how it went, how it ended and"
          " what could be better. The bot runs in **dry-run** (paper money) on Hyperliquid futures.", "",
          "| Trades | Won | Total | Average | Best | Worst | Doom stops | Open now |", "|---|---|---|---|---|---|---|---|",

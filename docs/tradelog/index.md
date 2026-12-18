@@ -1,3 +1,9 @@
+---
+hide:
+  - navigation
+  - toc
+---
+
 # Trade log
 
 Every trade of the bot, with the same structure: why it was taken, the market, how it went, how it ended and what could be better. The bot runs in **dry-run** (paper money) on Hyperliquid futures.
