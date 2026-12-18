@@ -5,7 +5,7 @@ later row that says so.
 
 | Date | Decision | Why | Evidence |
 |---|---|---|---|
-| 2026-11-30 | Run NFI8 in **dry-run** on Hyperliquid with freqtrade-ultimate; NFI8 updates itself daily at **10:15** (update mode "commits"). | Freqtrade Ultimate handles Hyperliquid's strict rate limits; NFI8 gets several commits a day, and its releases are months old. | [Freqtrade Ultimate](freqtrade-ultimate.md) |
+| 2026-11-30 | Run NFI8 in **dry-run** on Hyperliquid with [freqtrade-ultimate](https://github.com/roelbr/freqtrade-ultimate); NFI8 updates itself daily at **10:15** (update mode "commits"). | Freqtrade Ultimate handles Hyperliquid's strict rate limits; NFI8 gets several commits a day, and its releases are months old. | [Freqtrade Ultimate](freqtrade-ultimate.md) |
 | 2026-12-04 | No second (trend-following) bot next to NFI8. | The trend bot is uncorrelated with NFI8 but loses money (PF 0.82); every allocation lowers the return. | BT-01 |
 | 2026-12-04 | Risk rules: max ~2 % of capital per trade and 20 % in total, later loosened. Chose **S6-2x**: stake 1 500, no DCA, 2x, doom stops 0.40. | Default NFI8 has no stop at all (`system_v4_stops_enable = False`) and vetoes config stop-losses; its worst trade cost 12 % of capital. S6-2x: +79.5 % / DD -6.7 % against +177.8 % / -21.1 %. "Less profit, but good risk management, and I sleep better." | BT-02, BT-03, BT-04 |
 | 2026-12-05 | Exchange stop-loss (`stoploss -0.50`, `stoploss_on_exchange`, limit ratio 0.97): **not now, at go-live**. | Backtest effect ~0, the doom stop works. Its value is protection while the bot is down (updates, reboots). | BT-06 |

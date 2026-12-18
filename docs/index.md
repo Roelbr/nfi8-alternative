@@ -27,7 +27,7 @@ goes through its documented `nfi_parameters`, the Freqtrade config and one subcl
 | [Backtest register](backtests.md) | All backtests in one table, with links |
 | Studies | The full write-up per question |
 | [Journal](journal/index.md) | What happened, in chronological order |
-| [Freqtrade Ultimate](freqtrade-ultimate.md) | The engine and my changes to it |
+| [Freqtrade Ultimate](freqtrade-ultimate.md) | The engine and my changes to it; code in [my fork](https://github.com/roelbr/freqtrade-ultimate) |
 | [Glossary](glossary.md) | Terms used here |
 
 ## Disclaimer

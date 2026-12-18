@@ -10,8 +10,8 @@ because it affects how the bot behaves:
 
 | Date | Change | Effect on the bot |
 |---|---|---|
-| 2026-11-30 | Candle cache on a Docker volume; dry-run bots may refresh the shared cache; websocket pairs no longer dropped after a wake-up delay | Fewer stale candles and REST reloads after restarts |
-| 2026-12-03 | Websocket series that are not due yet stay subscribed (PR #50 to the upstream fork) | 1h/4h candle refresh after a restart 2.9 s instead of 35-150 s |
+| 2026-11-30 | Candle cache on a Docker volume; dry-run bots may refresh the shared cache; websocket pairs no longer dropped after a wake-up delay ([branch](https://github.com/roelbr/freqtrade-ultimate/tree/fix/ws-slow-cycles-after-restart)) | Fewer stale candles and REST reloads after restarts |
+| 2026-12-03 | Websocket series that are not due yet stay subscribed ([PR #50](https://github.com/titouannwtt/freqtrade-ultimate/pull/50) to the upstream fork) | 1h/4h candle refresh after a restart 2.9 s instead of 35-150 s |
 | 2026-12-03 | Position guard disabled for dry-run bots | No more false "ISO breach" alarms on every fill in dry-run |
-| 2026-12-07 | FreqUI volume history from in-memory candles | No more 38 "No history" warnings per FreqUI visit |
-| 2026-12-07 / 08 / 15 | Prepared for go-live: upstream Freqtrade 2026.9-2026.11 fixes (Hyperliquid partial fills, funding fees, emergency exit, secret redaction), quieter websocket reset log, stale cache PID after a container restart | Not yet in the running image |
+| 2026-12-07 | FreqUI volume history from in-memory candles ([commit](https://github.com/roelbr/freqtrade-ultimate/commit/86abd5d40)) | No more 38 "No history" warnings per FreqUI visit |
+| 2026-12-07 / 08 / 15 | Prepared for go-live: upstream Freqtrade 2026.9-2026.11 fixes (Hyperliquid partial fills, funding fees, emergency exit, secret redaction), quieter websocket reset log, stale cache PID after a container restart ([branch](https://github.com/roelbr/freqtrade-ultimate/tree/prep/upstream-fixes-2026.11)) | Not yet in the running image |

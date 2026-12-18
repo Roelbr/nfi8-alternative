@@ -14,7 +14,7 @@ written up afterwards from the session logs and the raw results (kept locally, n
 
 | Item | Setting |
 |---|---|
-| Engine | freqtrade-ultimate 2026.6 in Docker, `--memory 5g` (NFI8 can OOM the host) |
+| Engine | [freqtrade-ultimate](https://github.com/roelbr/freqtrade-ultimate) 2026.6 in Docker, `--memory 5g` (NFI8 can OOM the host) |
 | Timeframe | 5m, no 1m detail (no 1m data available) |
 | Fee | 0.045 % per side (Hyperliquid taker) |
 | Wallet | 10 000, `stake_amount: unlimited`, 6 slots, unless stated |

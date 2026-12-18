@@ -50,4 +50,4 @@ The strategy is set in `docker-compose.yml` (`--strategy NFI8ExitPlus` and a rea
 |---|---|---|---|
 | `force_entry_enable` | on | **off** | No manual entries through Telegram or FreqUI. Set at the start; the reason was not recorded. |
 | NFI8 version | – | **auto-updated daily at 10:15** (commits, not releases) | I want NFI's continuous fixes; every update is followed by a parameter check ([decision log](decisions.md)). |
-| Engine | Freqtrade | **Freqtrade Ultimate** with my fixes | Built for Hyperliquid's rate limits; see [Freqtrade Ultimate](freqtrade-ultimate.md). |
+| Engine | Freqtrade | **Freqtrade Ultimate** with my fixes ([my fork](https://github.com/roelbr/freqtrade-ultimate)) | Built for Hyperliquid's rate limits; see [Freqtrade Ultimate](freqtrade-ultimate.md). |
