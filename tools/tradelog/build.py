@@ -481,7 +481,7 @@ def index(facts):
     avg_move = sum((f["profit_pct"] or 0) / f["leverage"] for f in closed) / n
     secs = [(pd.Timestamp(f["close"]) - pd.Timestamp(f["open"])).total_seconds() for f in closed]
     avg_dur = dur(pd.Timestamp(0, tz="UTC"), pd.Timestamp(0, tz="UTC") + pd.Timedelta(seconds=sum(secs) / n)) if secs else "–"
-    L = ["---", "hide:", "  - navigation", "  - toc", "---", "", "# Trade log", "",
+    L = ["---", "hide:", "  - toc", "---", "", "# Trade log", "",
          "Every trade of the bot, with the same structure: why it was taken, the market, how it went, how it ended and"
          " what could be better. The bot runs in **dry-run** (paper money) on Hyperliquid futures.", "",
          "| Trades | Won | Total (USDC) | Average | Best | Worst | Doom stops | Open now |", "|---|---|---|---|---|---|---|---|",
