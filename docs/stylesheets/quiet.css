@@ -168,3 +168,14 @@
   .md-typeset table:not([class]) td:last-child { min-width: 12em; }
   .md-typeset table:not([class]) { font-size: 13px; }
 }
+
+/* Wide reference tables (backtest register) */
+.md-content__inner:has(.wide-table) { max-width: 1120px; }
+.md-content__inner:has(.wide-table) > :not(.wide-table) { max-width: 680px; }
+.md-content__inner:has(.wide-table) > table, .md-content__inner:has(.wide-table) > .md-typeset__scrollwrap { max-width: 680px; }
+.md-typeset .wide-table table:not([class]) { display: table; width: 100%; font-size: 13px; line-height: 1.45; }
+.md-typeset .wide-table td:nth-child(-n+2) { white-space: nowrap; }
+.md-typeset .wide-table table:not([class]) th { min-width: 0; }
+.md-typeset .wide-table table:not([class]) td, .md-typeset .wide-table table:not([class]) th { padding-left: 0; padding-right: 0.9em; }
+.md-typeset .wide-table td:nth-child(3) { min-width: 9em; }
+.md-typeset .wide-table td:nth-child(7) { min-width: 14em; }
