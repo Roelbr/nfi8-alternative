@@ -21,7 +21,7 @@ and the log of how it came about. NFI8 itself is not modified: everything goes t
 |---|---|
 | `strategy/NFI8ExitPlus.py` | The subclass that runs now (NFI8 + profit lock + ATR trailing exit) |
 | `strategy/archive/` | Code that was tested and not chosen |
-| `configs/` | Exact copies of the live configs, per variant (`variant-e1.json` = now) |
+| `configs/` | Exact copies of the live configs, per variant (`variant-e1.json` = now), and the bot's `docker-compose.yml` |
 | `backtest/` | Reproducible backtest harness and results of the latest study |
 | `docs/` | Documentation; `mkdocs.yml` turns it into a website (GitHub Pages) |
 

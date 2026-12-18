@@ -35,6 +35,7 @@ markdown_extensions:
 nav:
   - Home: index.md
   - Current setup: current-setup.md
+  - Changes from default NFI8: changes-from-default.md
   - Decision log: decisions.md
   - Backtest register: backtests.md
   - Trade log: tradelog/index.md
