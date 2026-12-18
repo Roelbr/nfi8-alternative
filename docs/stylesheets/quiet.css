@@ -75,3 +75,21 @@
 .md-footer-meta { background: #fff; border-top: 1px solid var(--hair); }
 .md-footer-meta, .md-footer-meta a { color: var(--ink-soft); }
 .md-typeset code { font-size: 0.84em; }
+
+/* Trade log */
+.md-typeset h1 .tl-icon-lg { width: 1.1em; height: 1.1em; vertical-align: -0.12em; margin-right: 0.25em; }
+.md-typeset img.tl-icon { width: 1.25em; height: 1.25em; vertical-align: middle; }
+.md-typeset .tl-figure { margin: 1.6em 0 2.2em; }
+.md-typeset .tl-chart { width: 100%; height: auto; display: block; }
+.md-typeset .tl-chart text { font-family: var(--md-text-font-family); font-variant-numeric: tabular-nums; }
+.md-typeset .tl-legend { font-size: 0.72rem; color: var(--ink-soft); margin-top: 0.4em; }
+.md-typeset .tl-legend .dot, .md-typeset .tl-legend .sq, .md-typeset .tl-legend .band {
+  display: inline-block; width: 0.7em; height: 0.7em; vertical-align: -0.05em; margin-right: 0.3em; }
+.md-typeset .tl-legend .dot { background: var(--accent); border-radius: 50%; }
+.md-typeset .tl-legend .sq { border: 1.6px solid var(--accent); background: #fff; }
+.md-typeset .tl-legend .band { background: var(--accent-soft); }
+.md-typeset .pos { color: #2e6b45; }
+.md-typeset .neg { color: var(--accent); }
+.md-typeset .tl-index table:not([class]) { font-size: 0.72rem; }
+.md-typeset .tl-index table td:nth-child(-n+3), .md-typeset .tl-index table td:nth-child(n+5):nth-child(-n+8) { white-space: nowrap; }
+.md-typeset .tl-index table td:first-child a { margin-left: 0.3em; }

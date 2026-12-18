@@ -26,6 +26,8 @@ extra_css:
 extra:
   generator: false
 markdown_extensions:
+  - md_in_html
+  - attr_list
   - tables
   - toc:
       permalink: true
@@ -35,6 +37,7 @@ nav:
   - Current setup: current-setup.md
   - Decision log: decisions.md
   - Backtest register: backtests.md
+  - Trade log: tradelog/index.md
   - Studies:
       - 2026-12-04 Risk rules, S6 and variant D: studies/2026-12-04-risk-rules.md
       - 2026-12-04 Trend bot next to NFI8: studies/2026-12-04-trend-bot.md
