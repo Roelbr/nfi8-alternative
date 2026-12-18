@@ -19,30 +19,30 @@ Every trade of the bot, with the same structure: why it was taken, the market, h
 
 <div class="tl-index" markdown>
 
-| Coin | # | Side · mode (tag) | Opened (UTC) | Duration | Result | USDC | Exit |
-|---|---|---|---|---|---|---|---|
-| <img class="tl-icon" src="../assets/coins/SUI.svg" alt=""> [SUI](022-sui.md) | 22 | short · Scalp (669) | 16 Dec 09:20 | 3.1 h | +0.4 % | <span class="pos">+9.79</span> | Profit trail (band 0) |
-| <img class="tl-icon" src="../assets/coins/ZEC.svg" alt=""> [ZEC](021-zec.md) | 21 | long · Top coins (141) | 14 Dec 22:36 | 2.4 days | +3.0 % | <span class="pos">+80.57</span> | Closed by hand |
-| <img class="tl-icon" src="../assets/coins/MON.svg" alt=""> [MON](020-mon.md) | 20 | short · Rapid (605) | 14 Dec 05:01 | 2.5 days | +0.6 % | <span class="pos">+15.73</span> | Rapid exit |
-| <img class="tl-icon" src="../assets/coins/BTC.svg" alt=""> [BTC](019-btc.md) | 19 | short · Scalp (669) | 13 Dec 16:41 | 21.1 h | +0.8 % | <span class="pos">+23.59</span> | Profit trail (band 0) |
-| <img class="tl-icon" src="../assets/coins/HYPE.svg" alt=""> [HYPE](018-hype.md) | 18 | short · Scalp (669) | 11 Dec 14:11 | 1.0 h | +0.3 % | <span class="pos">+6.84</span> | Profit trail (band 0) |
-| <img class="tl-icon" src="../assets/coins/APE.svg" alt=""> [APE](017-ape.md) | 17 | long · Grind (120) | 11 Dec 05:51 | 41.0 h | +2.3 % | <span class="pos">+15.20</span> | Closed by hand |
-| <img class="tl-icon" src="../assets/coins/ZEC.svg" alt=""> [ZEC](016-zec.md) | 16 | short · Rapid (605) | 08 Dec 23:01 | 2.0 h | +0.6 % | <span class="pos">+13.79</span> | Rapid exit |
-| <img class="tl-icon" src="../assets/coins/HYPE.svg" alt=""> [HYPE](015-hype.md) | 15 | short · Rapid (605) | 05 Dec 22:41 | 20 min | +0.9 % | <span class="pos">+20.58</span> | Rapid exit |
-| <img class="tl-icon" src="../assets/coins/HYPE.svg" alt=""> [HYPE](014-hype.md) | 14 | short · Rapid (605) | 05 Dec 22:01 | 34 min | +0.8 % | <span class="pos">+19.16</span> | Rapid exit |
-| <img class="tl-icon" src="../assets/coins/TAO.svg" alt=""> [TAO](013-tao.md) | 13 | long · Rebuy (63) | 05 Dec 00:10 | 9.2 h | +1.8 % | <span class="pos">+13.22</span> | Profit trail (band 1) |
-| <img class="tl-icon" src="../assets/coins/BNB.svg" alt=""> [BNB](012-bnb.md) | 12 | long · Rebuy (63) | 05 Dec 00:10 | 10.3 h | +2.0 % | <span class="pos">+14.80</span> | Profit trail (band 1) |
-| <img class="tl-icon" src="../assets/coins/AAVE.svg" alt=""> [AAVE](011-aave.md) | 11 | long · Top coins (143) | 04 Dec 22:55 | 29.8 h | +0.4 % | <span class="pos">+9.89</span> | Profit trail (band 0) |
-| <img class="tl-icon" src="../assets/coins/SUI.svg" alt=""> [SUI](010-sui.md) | 10 | long · Top coins (143) | 04 Dec 22:55 | 1.2 h | +0.1 % | <span class="pos">+3.09</span> | Profit trail (band 0) |
-| <img class="tl-icon" src="../assets/coins/ONDO.svg" alt=""> [ONDO](009-ondo.md) | 9 | long · Normal (2 4 141) | 04 Dec 22:52 | 0 min | +0.1 % | <span class="pos">+2.68</span> | Main exit signal |
-| <img class="tl-icon" src="../assets/coins/ENA.svg" alt=""> [ENA](008-ena.md) | 8 | long · Normal (4) | 04 Dec 22:51 | 9.2 h | +1.7 % | <span class="pos">+39.30</span> | Profit trail (band 1) |
-| <img class="tl-icon" src="../assets/coins/UNI.svg" alt=""> [UNI](007-uni.md) | 7 | long · Top coins (141) | 04 Dec 22:51 | 10.5 h | +2.4 % | <span class="pos">+52.94</span> | Profit trail (band 2) |
-| <img class="tl-icon" src="../assets/coins/XMR.svg" alt=""> [XMR](006-xmr.md) | 6 | long · Top coins (144) | 04 Dec 22:51 | 44.8 h | +0.9 % | <span class="pos">+20.55</span> | Profit trail (band 0) |
-| <img class="tl-icon" src="../assets/coins/ALGO.svg" alt=""> [ALGO](005-algo.md) | 5 | long · Top coins (144) | 04 Dec 19:01 | 1.7 h | +0.2 % | <span class="pos">+4.48</span> | Profit trail (band 0) |
-| <img class="tl-icon" src="../assets/coins/STABLE.svg" alt=""> [STABLE](004-stable.md) | 4 | long · Rebuy (63) | 04 Dec 15:56 | 8.2 h | -21.5 % | <span class="neg">-161.27</span> | Doom stop |
-| <img class="tl-icon" src="../assets/coins/FIL.svg" alt=""> [FIL](003-fil.md) | 3 | long · Top coins (145) | 03 Dec 12:11 | 5 min | +1.1 % | <span class="pos">+42.21</span> | Main exit signal |
-| <img class="tl-icon" src="../assets/coins/ARB.svg" alt=""> [ARB](002-arb.md) | 2 | long · Top coins (145) | 03 Dec 12:11 | 44 min | +0.1 % | <span class="pos">+4.50</span> | Profit trail (band 0) |
-| <img class="tl-icon" src="../assets/coins/ETH.svg" alt=""> [ETH](001-eth.md) | 1 | short · Trend breakdown (562) | 03 Dec 05:01 | 54 min | +3.4 % | <span class="pos">+42.29</span> | Exit signal |
+| Coin | # | Side | Mode (tag) | Opened (UTC) | Duration | Result | USDC | Exit |
+|---|---|---|---|---|---|---|---|---|
+| <img class="tl-icon" src="../assets/coins/SUI.svg" alt=""> [SUI](022-sui.md) | 22 | short | Scalp mode (669) | 16 Dec 09:20 | 3.1 h | +0.4 % | <span class="pos">+9.79</span> | Profit trail (band 0) |
+| <img class="tl-icon" src="../assets/coins/ZEC.svg" alt=""> [ZEC](021-zec.md) | 21 | long | Top coins mode (141) | 14 Dec 22:36 | 2.4 days | +3.0 % | <span class="pos">+80.57</span> | Closed by hand |
+| <img class="tl-icon" src="../assets/coins/MON.svg" alt=""> [MON](020-mon.md) | 20 | short | Rapid mode (605) | 14 Dec 05:01 | 2.5 days | +0.6 % | <span class="pos">+15.73</span> | Rapid exit |
+| <img class="tl-icon" src="../assets/coins/BTC.svg" alt=""> [BTC](019-btc.md) | 19 | short | Scalp mode (669) | 13 Dec 16:41 | 21.1 h | +0.8 % | <span class="pos">+23.59</span> | Profit trail (band 0) |
+| <img class="tl-icon" src="../assets/coins/HYPE.svg" alt=""> [HYPE](018-hype.md) | 18 | short | Scalp mode (669) | 11 Dec 14:11 | 1.0 h | +0.3 % | <span class="pos">+6.84</span> | Profit trail (band 0) |
+| <img class="tl-icon" src="../assets/coins/APE.svg" alt=""> [APE](017-ape.md) | 17 | long | Grind mode (120) | 11 Dec 05:51 | 41.0 h | +2.3 % | <span class="pos">+15.20</span> | Closed by hand |
+| <img class="tl-icon" src="../assets/coins/ZEC.svg" alt=""> [ZEC](016-zec.md) | 16 | short | Rapid mode (605) | 08 Dec 23:01 | 2.0 h | +0.6 % | <span class="pos">+13.79</span> | Rapid exit |
+| <img class="tl-icon" src="../assets/coins/HYPE.svg" alt=""> [HYPE](015-hype.md) | 15 | short | Rapid mode (605) | 05 Dec 22:41 | 20 min | +0.9 % | <span class="pos">+20.58</span> | Rapid exit |
+| <img class="tl-icon" src="../assets/coins/HYPE.svg" alt=""> [HYPE](014-hype.md) | 14 | short | Rapid mode (605) | 05 Dec 22:01 | 34 min | +0.8 % | <span class="pos">+19.16</span> | Rapid exit |
+| <img class="tl-icon" src="../assets/coins/TAO.svg" alt=""> [TAO](013-tao.md) | 13 | long | Rebuy mode (63) | 05 Dec 00:10 | 9.2 h | +1.8 % | <span class="pos">+13.22</span> | Profit trail (band 1) |
+| <img class="tl-icon" src="../assets/coins/BNB.svg" alt=""> [BNB](012-bnb.md) | 12 | long | Rebuy mode (63) | 05 Dec 00:10 | 10.3 h | +2.0 % | <span class="pos">+14.80</span> | Profit trail (band 1) |
+| <img class="tl-icon" src="../assets/coins/AAVE.svg" alt=""> [AAVE](011-aave.md) | 11 | long | Top coins mode (143) | 04 Dec 22:55 | 29.8 h | +0.4 % | <span class="pos">+9.89</span> | Profit trail (band 0) |
+| <img class="tl-icon" src="../assets/coins/SUI.svg" alt=""> [SUI](010-sui.md) | 10 | long | Top coins mode (143) | 04 Dec 22:55 | 1.2 h | +0.1 % | <span class="pos">+3.09</span> | Profit trail (band 0) |
+| <img class="tl-icon" src="../assets/coins/ONDO.svg" alt=""> [ONDO](009-ondo.md) | 9 | long | Normal mode (2 4 141) | 04 Dec 22:52 | 0 min | +0.1 % | <span class="pos">+2.68</span> | Main exit signal |
+| <img class="tl-icon" src="../assets/coins/ENA.svg" alt=""> [ENA](008-ena.md) | 8 | long | Normal mode (4) | 04 Dec 22:51 | 9.2 h | +1.7 % | <span class="pos">+39.30</span> | Profit trail (band 1) |
+| <img class="tl-icon" src="../assets/coins/UNI.svg" alt=""> [UNI](007-uni.md) | 7 | long | Top coins mode (141) | 04 Dec 22:51 | 10.5 h | +2.4 % | <span class="pos">+52.94</span> | Profit trail (band 2) |
+| <img class="tl-icon" src="../assets/coins/XMR.svg" alt=""> [XMR](006-xmr.md) | 6 | long | Top coins mode (144) | 04 Dec 22:51 | 44.8 h | +0.9 % | <span class="pos">+20.55</span> | Profit trail (band 0) |
+| <img class="tl-icon" src="../assets/coins/ALGO.svg" alt=""> [ALGO](005-algo.md) | 5 | long | Top coins mode (144) | 04 Dec 19:01 | 1.7 h | +0.2 % | <span class="pos">+4.48</span> | Profit trail (band 0) |
+| <img class="tl-icon" src="../assets/coins/STABLE.svg" alt=""> [STABLE](004-stable.md) | 4 | long | Rebuy mode (63) | 04 Dec 15:56 | 8.2 h | -21.5 % | <span class="neg">-161.27</span> | Doom stop |
+| <img class="tl-icon" src="../assets/coins/FIL.svg" alt=""> [FIL](003-fil.md) | 3 | long | Top coins mode (145) | 03 Dec 12:11 | 5 min | +1.1 % | <span class="pos">+42.21</span> | Main exit signal |
+| <img class="tl-icon" src="../assets/coins/ARB.svg" alt=""> [ARB](002-arb.md) | 2 | long | Top coins mode (145) | 03 Dec 12:11 | 44 min | +0.1 % | <span class="pos">+4.50</span> | Profit trail (band 0) |
+| <img class="tl-icon" src="../assets/coins/ETH.svg" alt=""> [ETH](001-eth.md) | 1 | short | Trend breakdown mode (562) | 03 Dec 05:01 | 54 min | +3.4 % | <span class="pos">+42.29</span> | Exit signal |
 
 </div>
 

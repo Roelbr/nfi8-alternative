@@ -491,7 +491,7 @@ def index(facts):
          f"| {pct(avg_move, 2)} | {pct(avg_stake, 2)} | {avg_dur} |", "",
          "*Avg result = average price move against the average entry; avg on stake = the same at the trade's leverage.*", "",
          '<div class="tl-index" markdown>', "",
-         "| Coin | # | Side · mode (tag) | Opened (UTC) | Duration | Result | USDC | Exit |", "|---|---|---|---|---|---|---|---|"]
+         "| Coin | # | Side | Mode (tag) | Opened (UTC) | Duration | Result | USDC | Exit |", "|---|---|---|---|---|---|---|---|---|"]
     for f in sorted(facts, key=lambda x: x["open"], reverse=True):
         mode, _ = mode_of(f["tags"][0]) if f["tags"] else ("?", "")
         title = "open" if f["is_open"] else explain_exit(f["exit_reason"] or "")[0]
@@ -499,7 +499,7 @@ def index(facts):
         usdc = "–" if f["is_open"] else f"{f['profit_abs']:+.2f}"
         cls = "pos" if (f["profit_abs"] or 0) > 0 else "neg"
         L.append(f'| <img class="tl-icon" src="../assets/coins/{f["coin"]}.svg" alt=""> [{f["coin"]}]({f["id"]:03d}-{f["coin"].lower()}.md) | {f["id"]} '
-                 f'| {f["side"]} · {mode.replace(" (short)", "").replace(" mode", "")} ({" ".join(map(str, f["tags"]))}) | {when(f["open"])} '
+                 f'| {f["side"]} | {mode.replace(" (short)", "")} ({" ".join(map(str, f["tags"]))}) | {when(f["open"])} '
                  f'| {dur(f["open"], f["close"] or pd.Timestamp.now(tz="UTC"))} | {res} | <span class="{cls}">{usdc}</span> | {title} |')
     L += ["", "</div>", "", "*Result = price move against the average entry; USDC = profit on the stake at the trade's leverage, after fees.*", ""]
     return "\n".join(L)

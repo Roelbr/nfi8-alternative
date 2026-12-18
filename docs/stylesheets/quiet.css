@@ -25,7 +25,7 @@
 .md-search__input::placeholder, .md-search__icon { color: var(--ink-soft); }
 
 /* A narrower reading column with generous space around it */
-.md-grid { max-width: 78rem; }
+.md-grid { max-width: 92rem; }
 .md-main__inner { margin-top: 2.5rem; }
 .md-content__inner { max-width: 44rem; margin: 0 auto 6rem; padding-top: 0; }
 .md-content__inner > :first-child { margin-top: 0; }
@@ -91,7 +91,7 @@
 .md-typeset .pos { color: #2e6b45; }
 .md-typeset .neg { color: var(--accent); }
 .md-typeset .tl-index table:not([class]) { font-size: 0.72rem; }
-.md-typeset .tl-index table td:nth-child(-n+2), .md-typeset .tl-index table td:nth-child(n+4):nth-child(-n+7) { white-space: nowrap; }
+.md-typeset .tl-index table td:nth-child(-n+3), .md-typeset .tl-index table td:nth-child(n+5):nth-child(-n+8) { white-space: nowrap; }
 .md-typeset .tl-index table td:first-child a { margin-left: 0.3em; }
 
 /* ---------------------------------------------------------------------------------------------
@@ -149,9 +149,11 @@
 .md-sidebar--secondary { font-size: 13px; }
 
 /* Trade log overview: full width, no sidebars (hidden via front matter) */
-.md-content__inner:has(.tl-index) { max-width: 940px; }
-.md-typeset .tl-index table:not([class]) th { min-width: 0; }
-.md-typeset .tl-index table:not([class]) td, .md-typeset .tl-index table:not([class]) th { padding-right: 0.7em; }
+.md-content__inner:has(.tl-index) { max-width: 1120px; }
+.md-typeset .tl-index table:not([class]) { display: table; width: 100%; }
+.md-typeset .tl-index table:not([class]) th { min-width: 4rem; white-space: nowrap; }
+.md-typeset .tl-index table:not([class]) td { white-space: nowrap; }
+.md-typeset .tl-index table:not([class]) td, .md-typeset .tl-index table:not([class]) th { padding-right: 0.9em; }
 .md-content__inner:has(.tl-index) > p { max-width: 680px; }
 
 /* Small screens: Medium-like sizes for phones */
