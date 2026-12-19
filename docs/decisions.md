@@ -27,8 +27,7 @@ later row that says so.
 - Exchange stop-loss as safety net; DB backup; down alert.
 - Tag 120: re-test as-is / disabled / with `grind_mode_stop_enable`.
 - Re-test the stale exit on and off on the NFI8 version of that moment.
-- Freqtrade upstream fixes 2026.9-2026.11 that matter for live (Hyperliquid partial fills, funding
-  fees, emergency exit) are prepared on the fork but not yet in the image — see
-  [Freqtrade Ultimate](freqtrade-ultimate.md).
+- Prove the image of 2026-12-19 in dry-run first: upstream fixes 2026.9-2026.11 and the candle hole
+  fix — see [Freqtrade Ultimate](freqtrade-ultimate.md).
 - Top 60 with E1: reconsider for phase 2, once live E1 exits match the backtest (BT-12).
 - More capital on E1 only after months of dry-run in which live exits match the backtest.
