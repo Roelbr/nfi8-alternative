@@ -9,7 +9,7 @@ Every trade of the bot, with the same structure: why it was taken, the market, h
 
 | Trades | Won | Total (USDC) | Average | Best | Worst | Doom stops | Open now |
 |---|---|---|---|---|---|---|---|
-| 22 | 21 (95 %) | +293.93 | +13.36 | +80.57 | -161.27 | 1 | 0 |
+| 22 | 21 (95 %) | +293.93 | +13.36 | +80.57 | -161.27 | 1 | 1 |
 
 | Avg result (price) | Avg on stake | Avg duration |
 |---|---|---|
@@ -21,6 +21,7 @@ Every trade of the bot, with the same structure: why it was taken, the market, h
 
 | Coin | # | Side | Mode (tag) | Opened (UTC) | Duration | Result | USDC | Exit |
 |---|---|---|---|---|---|---|---|---|
+| <img class="tl-icon" src="../assets/coins/STRK.svg" alt=""> [STRK](023-strk.md) | 23 | long (2x) | Scalp mode (173) | 19 Dec 10:26 | 25 min | open | <span class="neg">–</span> | open |
 | <img class="tl-icon" src="../assets/coins/SUI.svg" alt=""> [SUI](022-sui.md) | 22 | short (2x) | Scalp mode (669) | 16 Dec 09:20 | 3.1 h | +0.4 % | <span class="pos">+9.79</span> | Profit trail (band 0) |
 | <img class="tl-icon" src="../assets/coins/ZEC.svg" alt=""> [ZEC](021-zec.md) | 21 | long (2x) | Top coins mode (141) | 14 Dec 22:36 | 2.4 days | +3.0 % | <span class="pos">+80.57</span> | Closed by hand |
 | <img class="tl-icon" src="../assets/coins/MON.svg" alt=""> [MON](020-mon.md) | 20 | short (2x) | Rapid mode (605) | 14 Dec 05:01 | 2.5 days | +0.6 % | <span class="pos">+15.73</span> | Rapid exit |

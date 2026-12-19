@@ -102,6 +102,13 @@ ENTRY = {
         ("Close vs previous lower band", c("close"), "<", lambda r, p, h: p["BBL_40_2.0"], "closed below the band"),
         ("Close vs previous close", c("close"), "≤", lambda r, p, h: p["close"], "still falling"),
     ]),
+    173: ("Condition #173 — Hammer candle in an uptrend (long)", [
+        ("Close vs lowest close of 48 candles × 1.03", c("close"), "<", lambda r, p, h: r["close_min_48"] * 1.03, "within 3 % of the 4-hour low: a dip"),
+        ("RSI (3)", c("RSI_3"), "<", k(40), "short-term washed out"),
+        ("Hammer candle", c("PB_HAMMER"), ">", k(0.5), "long lower wick, tiny upper wick: the drop was bought back"),
+        ("EMA 12 vs EMA 200, 4h", c("EMA_12_4h"), ">", c("EMA_200_4h"), "4-hour trend is up"),
+        ("Close vs daily EMA 200", c("close"), ">", c("EMA_200_1d"), "above the long-term average"),
+    ]),
     562: ("Condition #562 — Trend breakdown mode (short)", [
         ("RSI (3)", c("RSI_3"), "<", k(20), "very short-term momentum down"),
         ("RSI (3), 15m", c("RSI_3_15m"), "<", k(35), "also down on 15 minutes"),
