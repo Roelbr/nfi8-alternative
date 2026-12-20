@@ -12,6 +12,7 @@ What happened, in order. One file per entry, named `YYYY-MM-DD-short-title.md`. 
 | 2026-12-11 | [How much real money, and what can go wrong?](2026-12-11-go-live-plan.md) |
 | 2026-12-14 | [Top 20 or top 40 coins](2026-12-14-top20-vs-top40.md) |
 | 2026-12-17 | [A ZEC trade, and a tighter profit trail](2026-12-17-exit-plus.md) |
+| 2026-12-23 | [Moving to official Freqtrade](2026-12-23-official-freqtrade.md) |
 
 ## Template for a new entry
 

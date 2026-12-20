@@ -2,10 +2,9 @@
 
 x-common-settings:
   &common-settings
-  image: freqtrade-ultimate:latest
-  build:
-    context: .
-    dockerfile: "./docker/Dockerfile.custom"
+  # Official Freqtrade 2026.11 + freqtrade/extras, built from ~/freqtrade-nfi8 (docker/Dockerfile.extras).
+  # Rollback to Freqtrade Ultimate: image: freqtrade-ultimate:gapfix-20261219
+  image: freqtrade-nfi8:2026.11-3
   restart: unless-stopped
   volumes:
     - "./user_data:/freqtrade/user_data"

@@ -22,5 +22,7 @@
 | **ATR** | Average True Range: the average size of a candle's move. ATR(14, 1h) is the average of the last 14 hourly candles. |
 | **Chunk / block** | A 4-month piece of a backtest that starts again at 10 000. |
 | **Hyperliquid (HL)** | The exchange the bot trades on: on-chain perpetual futures in USDC. |
-| **Freqtrade Ultimate** | A fork of Freqtrade with Hyperliquid-specific handling (rate limits, shared candle cache, websockets). The bot runs on [my fork](https://github.com/roelbr/freqtrade-ultimate) of it. |
-| **ftcache** | Freqtrade Ultimate's shared candle cache daemon. It keeps Hyperliquid's API budget under control. |
+| **Freqtrade** | The open-source trading bot that runs the strategy. Since 2026-12-23 the bot uses the official release with a few additions: see [The engine](engine.md). |
+| **Freqtrade Ultimate** | A fork of Freqtrade with Hyperliquid-specific handling (rate limits, shared candle cache, websockets). The bot ran on [my fork](https://github.com/roelbr/freqtrade-ultimate) of it until 2026-12-23. |
+| **API weight** | Hyperliquid's measure of how heavy a request is. One IP address may use 1200 per minute. |
+| **ftcache** | Freqtrade Ultimate's shared candle cache daemon. It kept Hyperliquid's API budget under control; no longer used. |

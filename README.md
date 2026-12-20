@@ -1,8 +1,8 @@
 # NFI8 alternative
 
 My own variant of [NostalgiaForInfinityX8](https://github.com/iterativv/NostalgiaForInfinity) (NFI8)
-for Hyperliquid futures, running on [Freqtrade Ultimate](https://github.com/titouannwtt/freqtrade-ultimate)
-through my own fork [roelbr/freqtrade-ultimate](https://github.com/roelbr/freqtrade-ultimate),
+for Hyperliquid futures, running on official
+[Freqtrade](https://www.freqtrade.io) with a few additions ([the engine](docs/engine.md)),
 and the log of how it came about. NFI8 itself is not modified: everything goes through its documented
 `nfi_parameters`, the Freqtrade config and one subclass.
 

@@ -21,13 +21,14 @@ later row that says so.
 | 2026-12-17 | **NFI8ExitPlus variant E1** on top of D: profit lock and ATR trailing exit. | NFI8's own profit trail gives back a lot (a ZEC trade at +4.4 % would only be sold around +1.9 %). Preference: fast in and out. E1: doom stops 15 → 8, average loss -432 → -95, DD -22 → -17 %; costs ~11 points in calm markets. | BT-11 |
 | 2026-12-17 | **Keep the top 40** with E1 (tested against top 60 and top 80). Revisit top 60 later. | E1 makes coins 41-60 profitable (+3 137, 3 of 4 blocks), but drawdown doubles (-11 % → -24 %) in the latest block, beyond the -20 % evaluation threshold for phase 1. Top 80 adds mainly risk (19 doom stops). | BT-12 |
 | 2026-12-18 | **Correction:** NFI8 does have a profit trail (`exit_profit_target`, exits `exit_profit_*_t_*_m`), loose (2-7.5 % give-back). The earlier claim "no profit protection" was wrong. | Found while building the trade log. E1 stays: all backtests ran the real NFI8 code, so D already included NFI8's trail and E1's measured gain is real. | Code: `exit_profit_target`, live exits |
+| 2026-12-23 | **Move from Freqtrade Ultimate to official Freqtrade 2026.11** with a small, separate set of additions. Decided 2026-12-19. | The fork has one maintainer and lags the official releases; its shared cache has little use with one bot. Same 66 entries in the backtest. | BT-13, [The engine](engine.md) |
 
 ## Open before going live
 
 - Exchange stop-loss as safety net; DB backup; down alert.
 - Tag 120: re-test as-is / disabled / with `grind_mode_stop_enable`.
 - Re-test the stale exit on and off on the NFI8 version of that moment.
-- Prove the image of 2026-12-19 in dry-run first: upstream fixes 2026.9-2026.11 and the candle hole
-  fix — see [Freqtrade Ultimate](freqtrade-ultimate.md).
+- Prove official Freqtrade with my additions in dry-run first, and review the code that only acts
+  live (positions closed by the exchange) — see [The engine](engine.md).
 - Top 60 with E1: reconsider for phase 2, once live E1 exits match the backtest (BT-12).
 - More capital on E1 only after months of dry-run in which live exits match the backtest.

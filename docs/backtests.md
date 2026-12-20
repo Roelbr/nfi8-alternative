@@ -14,7 +14,7 @@ written up afterwards from the session logs and the raw results (kept locally, n
 
 | Item | Setting |
 |---|---|
-| Engine | [freqtrade-ultimate](https://github.com/roelbr/freqtrade-ultimate) 2026.6 in Docker, `--memory 5g` (NFI8 can OOM the host) |
+| Engine | BT-01 to BT-12: [freqtrade-ultimate](https://github.com/roelbr/freqtrade-ultimate) 2026.6 in Docker, `--memory 5g` (NFI8 can OOM the host). BT-13 compares it with official Freqtrade 2026.11 |
 | Timeframe | 5m, no 1m detail (no 1m data available) |
 | Fee | 0.045 % per side (Hyperliquid taker) |
 | Wallet | 10 000, `stake_amount: unlimited`, 6 slots, unless stated |
@@ -50,6 +50,7 @@ v18.1.77 (static list, 1h MTM grid). Only compare variants inside one run.
 | BT-10 | 2026-12-14 | Top 20 instead of top 40 coins? | v18.1.46 | HL 2025-04 → 2026-08 and Binance 2022 → 2026, point-in-time volume ranking per block | D with top 20 / top 40 | HL: top 20 +38 % / -7.8 %, top 40 +174 % / -10.7 %; Binance: top 40 better in 14 of 15 blocks | Keep top 40; reduce stake or slots for less risk | [top 20 vs 40](studies/2026-12-14-top20-vs-top40.md) *(reconstructed)* |
 | BT-11 | 2026-12-17 | Profit lock + ATR trailing exit on top of D | v18.1.77 | HL 2025-04 → 2026-08 + Binance OOS 2026-08-05 → 12-17 | D, E1, E2, E3, L | D +80.6 % / -22.3 % / 15 dooms; **E1 +103.6 % / -17.2 % / 8 dooms, avg loss -95 vs -432**; OOS D +55.3 %, E1 +43.8 % | **E1 chosen** and deployed | [exit plus](studies/2026-12-17-exit-plus.md) |
 | BT-12 | 2026-12-17 | Top 60 / 80 instead of top 40, now with E1? | v18.1.77 | HL 2025-04 → 2026-08 point-in-time + Binance OOS 2026-08-05 → 12-17 | D and E1 × top 40 / 60 / 80 | HL: E1 top 40 +105.7 % / -11.3 % / 6 dooms, E1 top 60 +145.9 % / -24.2 % / 10 dooms, E1 top 80 +137.3 % / -25.8 % / 19 dooms (gain from one block; last two blocks coins 41-80 lost); OOS E1 +42 % → +72 % | **Keep top 40**; top 60 candidate for phase 2 | [top 40 vs 80](studies/2026-12-17-top40-vs-top80.md) |
+| BT-13 | 2026-12-19 | Does official Freqtrade trade the same as the fork? | v18.1.81 | HL 2025-12-01 → 2026-04-01 | D + E1 on freqtrade-ultimate 2026.6 and official Freqtrade 2026.11 | 66 identical entries; +16.88 % / +16.95 %, DD -5.33 % on both; two trades closed differently | **Moved to official Freqtrade** | [The engine](engine.md) |
 
 </div>
 

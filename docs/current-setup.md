@@ -1,13 +1,13 @@
 # Current setup
 
-State on 2026-12-17. Keep this page in step with the bot.
+State on 2026-12-23. Keep this page in step with the bot.
 
 ## What runs
 
 | Layer | Setting | File |
 |---|---|---|
 | Exchange | Hyperliquid perpetual futures, USDC, isolated margin | — |
-| Engine | freqtrade-ultimate 2026.6 (own image with fork fixes) | [Freqtrade Ultimate](freqtrade-ultimate.md), code: [roelbr/freqtrade-ultimate](https://github.com/roelbr/freqtrade-ultimate) |
+| Engine | official Freqtrade 2026.11 + my additions (own image `freqtrade-nfi8:2026.11-3`) | [The engine](engine.md) |
 | Strategy | `NFI8ExitPlus` = NostalgiaForInfinityX8 + profit lock + ATR trailing exit, variant **E1** | [`strategy/NFI8ExitPlus.py`](https://github.com/roelbr/nfi8-alternative/blob/main/strategy/NFI8ExitPlus.py) |
 | Risk (variant D) | DCA, grinding and de-risk on; stake `unlimited`; 6 slots; leverage 2x; doom stops 0.40 (all four); stale exit after 14 days | [`configs/variant-e1.json`](https://github.com/roelbr/nfi8-alternative/blob/main/configs/variant-e1.json) |
 | Exits (E1) | armed at +1 % price; trail 1.5 x ATR(14, 1h), clamped to 0.5-2 %, x0.6 above +2 %; profit floor +0.3 % | same file, key `exit_plus` |

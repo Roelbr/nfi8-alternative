@@ -40,6 +40,8 @@
   // above 2 %), or when profit falls back to +0.3 %. Price moves, unleveraged. Strategy is set with
   // --strategy NFI8ExitPlus in docker-compose.yml; "enabled": false = plain NFI8.
   "exit_plus": {"enabled": true, "activation": 0.01, "atr_mult": 1.5, "min_trail": 0.005, "max_trail": 0.02, "tighten": 0.6, "floor": 0.003},
+  // Official Freqtrade 2026.11 + freqtrade/extras (since 2026-12-20): keep candles over a restart.
+  "exchange": {"persist_candles": true},
   "add_config_files": [
     "../configs/trading_mode-futures.json",
     "../configs/pairlist-volume-hyperliquid-usdc-new.json",

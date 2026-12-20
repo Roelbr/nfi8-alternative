@@ -1,6 +1,9 @@
-# Freqtrade Ultimate (the engine)
+# Freqtrade Ultimate (until 2026-12-23)
 
-The variant runs on [freqtrade-ultimate](https://github.com/titouannwtt/freqtrade-ultimate), a
+> The bot no longer runs on this fork. It moved to official Freqtrade on 2026-12-23:
+> see [The engine](engine.md). This page is kept as history.
+
+The variant ran on [freqtrade-ultimate](https://github.com/titouannwtt/freqtrade-ultimate), a
 Freqtrade fork with Hyperliquid-specific handling, through my own fork
 [roelbr/freqtrade-ultimate](https://github.com/roelbr/freqtrade-ultimate). Engine changes are code
 and are documented there: **[fork change log](https://github.com/roelbr/freqtrade-ultimate/blob/main/docs/ROELBR_FORK.md)**.
