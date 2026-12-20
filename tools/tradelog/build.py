@@ -220,6 +220,10 @@ def facts_for(t, ddir, inddir):
         f["best"] = {"date": str(best[0] + pd.Timedelta(minutes=5)), "move": fnum(100 * best[2])}
         f["worst"] = {"date": str(worst[0] + pd.Timedelta(minutes=5)), "move": fnum(100 * worst[2])}
         f["peak_profit_init"] = fnum(100 * peak_init[1])
+        # best price the bot itself saw, also within candles (not corrected for additional entries)
+        seen = t["min_rate"] if short else t["max_rate"]
+        if seen and len([o for o in f["orders"] if o["entry"]]) == 1:
+            f["best_seen"] = fnum(100 * ((t["open_rate"] / seen - 1) if short else (seen / t["open_rate"] - 1)))
         f["last_move"] = fnum(100 * path[-1][2])
         scalp = any(161 <= x < 200 or 661 <= x < 672 for x in tags)
         lvl = nfi_trail_level(peak_init[1], scalp) if peak_init[1] >= 0.005 else None
@@ -341,7 +345,10 @@ def evaluation(f):
     if f["profit_pct"] is not None and f["leverage"]:
         res_move = f["profit_pct"] / f["leverage"]
     if best is not None and res_move is not None:
-        if best >= 0.5:
+        seen = f.get("best_seen")
+        if res_move > best and seen and seen >= res_move:
+            obs.append(f"The peak fell within a candle: the bot saw {pct(seen)}, while the best 5-minute close was {pct(best)}. The trade kept {pct(res_move)}, about {100 * res_move / seen:.0f} % of the peak.")
+        elif best >= 0.5:
             cap = 100 * res_move / best
             obs.append(f"Best moment {pct(best)} (price, vs average entry); the trade kept {pct(res_move)}, about {cap:.0f} % of that move.")
         else:
@@ -458,7 +465,10 @@ def page(f, notes):
     L += ["## How the trade ended", "", f"**{title}** — {meaning}", ""]
     if f["exit_reason"]:
         L += [f"Exit reason in the bot: `{f['exit_reason']}`", ""]
-    if title.startswith("Profit trail") and f.get("peak_profit_init") is not None:
+    if title.startswith("Profit trail") and f.get("best_seen") and price_move is not None and price_move > f["best"]["move"]:
+        L += [f"The best price move the bot itself saw was {pct(f['best_seen'])}, within a candle. "
+              f"The trade was sold at {pct(price_move)} (both against the average entry).", ""]
+    elif title.startswith("Profit trail") and f.get("peak_profit_init") is not None:
         L += [f"The highest profit NFI8 recorded was about {pct(f['peak_profit_init'])} of the first entry"
               + (f"; its trail sells below about {pct(f['nfi_trail_level'])}" if f.get("nfi_trail_level") else "")
               + f". The trade was sold at {pct(price_move)} price move (against the average entry).", ""]
