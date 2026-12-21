@@ -102,6 +102,14 @@ ENTRY = {
         ("Close vs previous lower band", c("close"), "<", lambda r, p, h: p["BBL_40_2.0"], "closed below the band"),
         ("Close vs previous close", c("close"), "≤", lambda r, p, h: p["close"], "still falling"),
     ]),
+    171: ("Condition #171 — Pump hunter (long)", [
+        ("Change over 24 h (ROC 288, %)", c("ROC_288"), "<", k(8), "not already pumped"),
+        ("Close vs open × 1.002", c("close"), ">", lambda r, p, h: r["open"] * 1.002, "a green candle with a real body"),
+        ("Close vs middle of the candle", c("close"), ">", lambda r, p, h: (r["high"] + r["low"]) / 2, "closing in its upper half"),
+        ("Close vs previous 48-candle high", c("close"), ">", lambda r, p, h: p["close_max_48"], "breaking above the 4-hour high…"),
+        ("Previous close vs that high", lambda r, p, h: p["close"], "≤", lambda r, p, h: p["close_max_48"], "…on this very candle"),
+        ("Relative volume", c("VOL_REL"), ">", k(4), "explosive volume"),
+    ]),
     173: ("Condition #173 — Hammer candle in an uptrend (long)", [
         ("Close vs lowest close of 48 candles × 1.03", c("close"), "<", lambda r, p, h: r["close_min_48"] * 1.03, "within 3 % of the 4-hour low: a dip"),
         ("RSI (3)", c("RSI_3"), "<", k(40), "short-term washed out"),
