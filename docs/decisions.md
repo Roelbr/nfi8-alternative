@@ -22,6 +22,7 @@ later row that says so.
 | 2026-12-17 | **Keep the top 40** with E1 (tested against top 60 and top 80). Revisit top 60 later. | E1 makes coins 41-60 profitable (+3 137, 3 of 4 blocks), but drawdown doubles (-11 % → -24 %) in the latest block, beyond the -20 % evaluation threshold for phase 1. Top 80 adds mainly risk (19 doom stops). | BT-12 |
 | 2026-12-18 | **Correction:** NFI8 does have a profit trail (`exit_profit_target`, exits `exit_profit_*_t_*_m`), loose (2-7.5 % give-back). The earlier claim "no profit protection" was wrong. | Found while building the trade log. E1 stays: all backtests ran the real NFI8 code, so D already included NFI8's trail and E1's measured gain is real. | Code: `exit_profit_target`, live exits |
 | 2026-12-23 | **Move from Freqtrade Ultimate to official Freqtrade 2026.11** with a small, separate set of additions. Decided 2026-12-19. | The fork has one maintainer and lags the official releases; its shared cache has little use with one bot. Same 66 entries in the backtest. | BT-13, [The engine](engine.md) |
+| 2026-12-23 | **E1 shadow on the live price, log only.** After STRK (trade 26) gave back 2.7 % before NFI8 sold, the question was whether E1 should watch the live price instead of closed 5m candles. | Not switched: the backtests (BT-11, BT-12) tested closed candles, and the live price makes a trail sell on short dips that recover. The shadow records what the live-price version would have done, so a later choice rests on own trades. |
 
 ## Open before going live
 

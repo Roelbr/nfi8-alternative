@@ -20,8 +20,13 @@ candle, fill at this candle's open) see the same signal.
 
 Parameters come from the config key ``exit_plus`` (see DEFAULTS); with
 ``"enabled": false`` the strategy behaves exactly like NFI8.
+
+Shadow (log only): the same rules are also evaluated on the live price instead
+of closed candles. When that shadow version would have exited, it is written
+once per trade to user_data/e1-shadow.jsonl. It never changes a decision.
 """
 
+import json
 import logging
 import sys
 from datetime import datetime
@@ -57,6 +62,8 @@ class NFI8ExitPlus(NostalgiaForInfinityX8):
     params.update(config.get("exit_plus", {}))
     self.xp = params
     self._xp_best: dict[int, tuple[int, float]] = {}
+    self._xp_live_best: dict[int, tuple[int, float]] = {}
+    self._xp_shadow_done: set[int] = set()
     log.info(f"NFI8ExitPlus parameters: {params}")
 
   def informative_pairs(self):
@@ -137,9 +144,82 @@ class NFI8ExitPlus(NostalgiaForInfinityX8):
       return "exit_xp_trail"
     return None
 
+  def _xp_shadow(self, pair: str, trade: Trade, current_time: datetime, current_rate: float) -> None:
+    """Log-only: would E1 have exited on the live price? Never affects trading."""
+    xp = self.xp
+    if not xp.get("enabled", True) or trade.id in self._xp_shadow_done or current_rate <= 0:
+      return
+    df, _ = self.dp.get_analyzed_dataframe(pair, self.timeframe)
+    if df is None or len(df) < 2:
+      return
+    n_entries = trade.nr_of_successful_entries
+    state = self._xp_live_best.get(trade.id)
+    if state is None or state[0] != n_entries:
+      # Start from the candle wicks since the last entry: what a live price watcher could have seen
+      fills = trade.select_filled_orders(trade.entry_side)
+      since_ts = fills[-1].order_filled_utc if fills and fills[-1].order_filled_date else trade.open_date_utc
+      since = df.loc[df["date"] >= since_ts]
+      if since.empty:
+        best = current_rate
+      else:
+        best = float(since["low"].min() if trade.is_short else since["high"].max())
+    else:
+      best = state[1]
+    best = min(best, current_rate) if trade.is_short else max(best, current_rate)
+    self._xp_live_best[trade.id] = (n_entries, best)
+    entry = float(trade.open_rate)
+    if entry <= 0:
+      return
+    if trade.is_short:
+      best_profit, profit, pullback = entry / best - 1.0, entry / current_rate - 1.0, current_rate / best - 1.0
+    else:
+      best_profit, profit, pullback = best / entry - 1.0, current_rate / entry - 1.0, 1.0 - current_rate / best
+    activation = xp["activation"]
+    if best_profit < activation:
+      return
+    reason, dist = None, None
+    floor = xp.get("floor")
+    if floor is not None and profit <= floor:
+      reason = "exit_xp_lock"
+    else:
+      atr = df.iloc[-1].get("xp_atr_1h")
+      mult = xp.get("atr_mult")
+      if mult is not None and atr is not None and atr == atr:
+        dist = mult * float(atr) / current_rate
+        if best_profit >= 2.0 * activation:
+          dist *= xp["tighten"]
+        dist = min(max(dist, xp["min_trail"]), xp["max_trail"])
+        if pullback >= dist:
+          reason = "exit_xp_trail"
+    if reason is None:
+      return
+    self._xp_shadow_done.add(trade.id)
+    rec = {
+      "time": current_time.isoformat(timespec="seconds"),
+      "trade_id": trade.id,
+      "pair": pair,
+      "short": trade.is_short,
+      "reason": reason,
+      "rate": current_rate,
+      "open_rate": entry,
+      "best": best,
+      "price_move": round(profit, 5),
+      "best_move": round(best_profit, 5),
+      "trail": None if dist is None else round(dist, 5),
+    }
+    log.info(f"E1 shadow (live price, log only): {rec}")
+    if self.dp.runmode.value in ("live", "dry_run"):
+      path = Path(self.config["user_data_dir"]) / "e1-shadow.jsonl"
+      with path.open("a") as f:
+        f.write(json.dumps(rec) + "\n")
+
   def custom_exit(
     self, pair: str, trade: Trade, current_time: datetime, current_rate: float, current_profit: float, **kwargs
   ):
+    try:
+      self._xp_shadow(pair, trade, current_time, current_rate)
+    except Exception as e:  # the shadow must never disturb trading
+      log.warning(f"E1 shadow failed for {pair}: {e}")
     reason = self._xp_exit(pair, trade)
     if reason is not None:
       tag = (trade.enter_tag or "").strip()
@@ -151,3 +231,7 @@ class NFI8ExitPlus(NostalgiaForInfinityX8):
     if len(self._xp_best) > 500:
       open_ids = {t.id for t in Trade.get_trades_proxy(is_open=True)}
       self._xp_best = {k: v for k, v in self._xp_best.items() if k in open_ids}
+    if len(self._xp_live_best) > 500:
+      open_ids = {t.id for t in Trade.get_trades_proxy(is_open=True)}
+      self._xp_live_best = {k: v for k, v in self._xp_live_best.items() if k in open_ids}
+      self._xp_shadow_done &= open_ids
