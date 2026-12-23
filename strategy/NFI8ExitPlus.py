@@ -24,12 +24,20 @@ Parameters come from the config key ``exit_plus`` (see DEFAULTS); with
 Shadow (log only): the same rules are also evaluated on the live price instead
 of closed candles. When that shadow version would have exited, it is written
 once per trade to user_data/e1-shadow.jsonl. It never changes a decision.
+
+News shadow (log only): user_data/news/locks.json holds the coins NFIForge/BTCGate
+has locked (hack, delisting, exchange tag/warning), refreshed every 5 minutes by
+~/bin/news-locks.py. Entries and rebuys the bot makes in a locked coin, and open
+trades in a coin that gets locked, are written to user_data/news/shadow.jsonl.
+It never changes a decision.
 """
 
 import json
 import logging
 import sys
+import time
 from datetime import datetime
+from typing import Any
 from pathlib import Path
 
 import talib.abstract as ta
@@ -64,6 +72,10 @@ class NFI8ExitPlus(NostalgiaForInfinityX8):
     self._xp_best: dict[int, tuple[int, float]] = {}
     self._xp_live_best: dict[int, tuple[int, float]] = {}
     self._xp_shadow_done: set[int] = set()
+    self._news_locks: dict[str, str] = {}
+    self._news_read_at = 0.0
+    self._news_stale_logged = False
+    self._news_seen: set[tuple] = set()
     log.info(f"NFI8ExitPlus parameters: {params}")
 
   def informative_pairs(self):
@@ -213,6 +225,88 @@ class NFI8ExitPlus(NostalgiaForInfinityX8):
       with path.open("a") as f:
         f.write(json.dumps(rec) + "\n")
 
+  # ---- News shadow (log only) ----
+
+  NEWS_MAX_AGE = 3600  # locks older than this are not trusted
+
+  def _news_active(self) -> bool:
+    return self.dp is not None and self.dp.runmode.value in ("live", "dry_run")
+
+  def _news_lock(self, pair: str) -> str | None:
+    """Lock kind for pair from user_data/news/locks.json (re-read at most once a minute), or None."""
+    now = time.time()
+    if now - self._news_read_at > 60:
+      self._news_read_at = now
+      path = Path(self.config["user_data_dir"]) / "news" / "locks.json"
+      try:
+        data = json.loads(path.read_text())
+        age = now - float(data.get("source_time") or 0)
+        if age > self.NEWS_MAX_AGE:
+          if not self._news_stale_logged:
+            log.warning(f"News shadow: locks are {age / 60:.0f} min old, ignoring them")
+            self._news_stale_logged = True
+          self._news_locks = {}
+        else:
+          self._news_stale_logged = False
+          self._news_locks = dict(data.get("locks") or {})
+      except (OSError, ValueError) as e:
+        if not self._news_stale_logged:
+          log.warning(f"News shadow: cannot read {path}: {e}")
+          self._news_stale_logged = True
+        self._news_locks = {}
+    return self._news_locks.get(pair)
+
+  def _news_record(self, event: str, pair: str, kind: str, current_time: datetime, **extra: Any) -> None:
+    rec = {"time": current_time.isoformat(timespec="seconds"), "event": event, "pair": pair, "lock": kind, **extra}
+    log.info(f"News shadow (log only): {rec}")
+    path = Path(self.config["user_data_dir"]) / "news" / "shadow.jsonl"
+    with path.open("a") as f:
+      f.write(json.dumps(rec, default=str) + "\n")
+
+  def confirm_trade_entry(
+    self,
+    pair: str,
+    order_type: str,
+    amount: float,
+    rate: float,
+    time_in_force: str,
+    current_time: datetime,
+    entry_tag: str | None,
+    side: str,
+    **kwargs,
+  ) -> bool:
+    ok = super().confirm_trade_entry(
+      pair, order_type, amount, rate, time_in_force, current_time, entry_tag, side, **kwargs
+    )
+    try:
+      if ok and self._news_active():
+        kind = self._news_lock(pair)
+        if kind:
+          self._news_record(
+            "entry_would_be_blocked", pair, kind, current_time, side=side, tag=entry_tag, rate=rate,
+            value=round(amount * rate, 2),
+          )
+    except Exception as e:  # the shadow must never disturb trading
+      log.warning(f"News shadow failed for {pair}: {e}")
+    return ok
+
+  def adjust_trade_position(self, trade: Trade, current_time: datetime, *args, **kwargs):
+    result = super().adjust_trade_position(trade, current_time, *args, **kwargs)
+    try:
+      stake = result[0] if isinstance(result, tuple) else result
+      if stake is not None and stake > 0 and self._news_active():
+        kind = self._news_lock(trade.pair)
+        key = ("rebuy", trade.id, trade.nr_of_successful_entries)
+        if kind and key not in self._news_seen:
+          self._news_seen.add(key)
+          self._news_record(
+            "rebuy_would_be_blocked", trade.pair, kind, current_time, trade_id=trade.id,
+            stake=round(float(stake), 2), entries=trade.nr_of_successful_entries,
+          )
+    except Exception as e:  # the shadow must never disturb trading
+      log.warning(f"News shadow failed for {trade.pair}: {e}")
+    return result
+
   def custom_exit(
     self, pair: str, trade: Trade, current_time: datetime, current_rate: float, current_profit: float, **kwargs
   ):
@@ -228,6 +322,16 @@ class NFI8ExitPlus(NostalgiaForInfinityX8):
 
   def bot_loop_start(self, current_time: datetime, **kwargs) -> None:
     super().bot_loop_start(current_time, **kwargs)
+    try:
+      if self._news_active():
+        for t in Trade.get_trades_proxy(is_open=True):
+          kind = self._news_lock(t.pair)
+          key = ("open", t.id, kind)
+          if kind and key not in self._news_seen:
+            self._news_seen.add(key)
+            self._news_record("open_trade_in_locked_coin", t.pair, kind, current_time, trade_id=t.id)
+    except Exception as e:  # the shadow must never disturb trading
+      log.warning(f"News shadow failed: {e}")
     if len(self._xp_best) > 500:
       open_ids = {t.id for t in Trade.get_trades_proxy(is_open=True)}
       self._xp_best = {k: v for k, v in self._xp_best.items() if k in open_ids}

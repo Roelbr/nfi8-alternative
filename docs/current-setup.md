@@ -12,6 +12,7 @@ State on 2026-12-23. Keep this page in step with the bot.
 | Risk (variant D) | DCA, grinding and de-risk on; stake `unlimited`; 6 slots; leverage 2x; doom stops 0.40 (all four); stale exit after 14 days | [`configs/variant-e1.json`](https://github.com/roelbr/nfi8-alternative/blob/main/configs/variant-e1.json) |
 | Exits (E1) | armed at +1 % price; trail 1.5 x ATR(14, 1h), clamped to 0.5-2 %, x0.6 above +2 %; profit floor +0.3 % | same file, key `exit_plus` |
 | E1 shadow (log only, since 2026-12-23) | the same E1 rules on the live price instead of closed 5m candles; when that version would have exited, it is written once per trade to `user_data/e1-shadow.jsonl`. Changes no decision | same file, `_xp_shadow` |
+| News shadow (log only, since 2026-12-23) | every 5 minutes `~/bin/news-locks.py` copies the coins NFIForge/BTCGate has locked (hack, delisting, exchange tag or warning) to `user_data/news/locks.json`; the strategy writes entries and rebuys in a locked coin, and open trades in a coin that gets locked, to `user_data/news/shadow.jsonl`. Changes no decision | same file, `_news_*` |
 | Pairlist | top 40 by volume, AgeFilter 60 days, PriceFilter, RangeStabilityFilter (3 days, 3-95 %); no FullTradesFilter | same file |
 | NFI8 version | updated daily at 10:15 by `tools/checkupdates.sh` ("commits" mode) | NFI repo |
 | Mode | **dry-run**, 10 000 virtual USDC | `.env` |
