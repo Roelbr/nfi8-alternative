@@ -102,6 +102,18 @@ ENTRY = {
         ("Close vs previous lower band", c("close"), "<", lambda r, p, h: p["BBL_40_2.0"], "closed below the band"),
         ("Close vs previous close", c("close"), "≤", lambda r, p, h: p["close"], "still falling"),
     ]),
+    64: ("Condition #64 — Pullback in an uptrend (long)", [
+        ("RSI (14)", c("RSI_14"), "<", k(45), "momentum has cooled off"),
+        ("Williams %R (14)", c("WILLR_14"), "<", k(-70), "price near the bottom of its recent range"),
+        ("Stochastic RSI %K", c("STOCHRSIk_14_14_3_3"), "<", k(30), "short-term oversold"),
+        ("Stochastic RSI %K, 15m", c("STOCHRSIk_14_14_3_3_15m"), "<", k(80), "not overbought on 15 minutes"),
+        ("Aroon up, 15m", c("AROONU_14_15m"), "<", k(90), "no fresh 15-minute high"),
+        ("Close vs EMA 12", c("close"), "<", c("EMA_12"), "a pullback below the short-term average…"),
+        ("Close vs EMA 200", c("close"), ">", c("EMA_200"), "…while above the long-term average: uptrend"),
+        ("Close vs lower Bollinger band × 1.01", c("close"), ">", lambda r, p, h: r["BBL_20_2.0"] * 1.01, "not a crash through the band"),
+        ("RSI (3)", c("RSI_3"), ">", k(10), "not in free fall"),
+        ("RSI (3), 15m", c("RSI_3_15m"), ">", k(20), "not in free fall on 15 minutes"),
+    ]),
     171: ("Condition #171 — Pump hunter (long)", [
         ("Change over 24 h (ROC 288, %)", c("ROC_288"), "<", k(8), "not already pumped"),
         ("Close vs open × 1.002", c("close"), ">", lambda r, p, h: r["open"] * 1.002, "a green candle with a real body"),
