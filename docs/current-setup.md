@@ -44,6 +44,10 @@ about -20 % price without rebuys.
 **Roll back:** set `"exit_plus": {"enabled": false}` (behaves exactly like NFI8), or remove the
 argument and the volume. Previous files are kept as `*.bak-YYYYMMDD-HHMM`.
 
+## Live E1 exits
+
+- 2026-12-23, trade 27 ZEC long (tags 141 142): `exit_xp_lock` at -1.4 % price (-37.83 USDC). Armed at a +1.1 % close; the next candle but one fell 1.5 % in five minutes and closed below the floor, so the lock sold below entry. The live-price shadow would have sold six minutes earlier at +0.3 %.
+
 ## Daily routine
 
 - Morning check (read-only): stops, doom budget, liquidations, slow cycles, errors.
