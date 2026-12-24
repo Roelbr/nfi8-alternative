@@ -350,7 +350,10 @@ def evaluation(f):
             obs.append(f"The peak fell within a candle: the bot saw {pct(seen)}, while the best 5-minute close was {pct(best)}. The trade kept {pct(res_move)}, about {100 * res_move / seen:.0f} % of the peak.")
         elif best >= 0.5:
             cap = 100 * res_move / best
-            obs.append(f"Best moment {pct(best)} (price, vs average entry); the trade kept {pct(res_move)}, about {cap:.0f} % of that move.")
+            if res_move < 0:
+                obs.append(f"Best moment {pct(best)} (price, vs average entry), yet the trade closed at {pct(res_move)}: the whole gain was given back and more.")
+            else:
+                obs.append(f"Best moment {pct(best)} (price, vs average entry); the trade kept {pct(res_move)}, about {cap:.0f} % of that move.")
         else:
             obs.append(f"The trade never got going: the best moment was only {pct(best)}.")
     if worst is not None and worst <= -3:

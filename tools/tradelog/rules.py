@@ -81,6 +81,12 @@ ENTRY = {
         ("Aroon up (14)", c("AROONU_14"), "<", k(25), "no new highs lately"),
         ("Close vs SMA 16 × 0.960", c("close"), "<", lambda r, p, h: r["SMA_16"] * 0.96, "more than 4 % below its 16-candle average"),
     ]),
+    142: ("Condition #142 — Top coins mode (long)", [
+        ("RSI (4)", c("RSI_4"), "<", k(46), "short-term momentum down"),
+        ("RSI (20) falling", c("RSI_20"), "<", lambda r, p, h: p["RSI_20"], "momentum still turning down"),
+        ("Close vs SMA 16 × 0.960", c("close"), "<", lambda r, p, h: r["SMA_16"] * 0.96, "more than 4 % below its 16-candle average"),
+        ("RSI (3)", c("RSI_3"), ">", k(5), "not in free fall"),
+    ]),
     143: ("Condition #143 — Top coins mode (long)", [
         ("RSI (3)", c("RSI_3"), "<", k(40), "short-term momentum down"),
         ("Stochastic RSI K", c("STOCHRSIk_14_14_3_3"), "<", k(20), "short-term oversold"),
