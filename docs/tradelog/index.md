@@ -9,11 +9,11 @@ Every trade of the bot, with the same structure: why it was taken, the market, h
 
 | Trades | Won | Total (USDC) | Average | Best | Worst | Doom stops | Open now |
 |---|---|---|---|---|---|---|---|
-| 27 | 25 (93 %) | +358.53 | +13.28 | +80.57 | -161.27 | 1 | 2 |
+| 29 | 27 (93 %) | +431.59 | +14.88 | +80.57 | -161.27 | 1 | 0 |
 
 | Avg result (price) | Avg on stake | Avg duration |
 |---|---|---|
-| +0.24 % | +0.65 % | 11.9 h |
+| +0.32 % | +0.80 % | 15.5 h |
 
 *Avg result = average price move against the average entry; avg on stake = the same at the trade's leverage.*
 
@@ -21,11 +21,11 @@ Every trade of the bot, with the same structure: why it was taken, the market, h
 
 | Coin | # | Side | Mode (tag) | Opened (UTC) | Duration | Result | USDC | Exit |
 |---|---|---|---|---|---|---|---|---|
-| <img class="tl-icon" src="../assets/coins/ZEC.svg" alt=""> [ZEC](029-zec.md) | 29 | short (2x) | Rapid mode (605) | 24 Dec 10:20 | 37 min | open | <span class="neg">–</span> | open |
+| <img class="tl-icon" src="../assets/coins/ZEC.svg" alt=""> [ZEC](029-zec.md) | 29 | short (2x) | Rapid mode (605) | 24 Dec 10:20 | 10.0 h | +0.6 % | <span class="pos">+14.27</span> | Rapid exit |
 | <img class="tl-icon" src="../assets/coins/ZEC.svg" alt=""> [ZEC](028-zec.md) | 28 | short (2x) | Rapid mode (605) | 24 Dec 10:15 | 1 min | +1.1 % | <span class="pos">+27.52</span> | Main exit signal |
 | <img class="tl-icon" src="../assets/coins/ZEC.svg" alt=""> [ZEC](027-zec.md) | 27 | long (2x) | Top coins mode (141 142) | 23 Dec 14:43 | 36 min | -1.5 % | <span class="neg">-37.84</span> | E1 profit lock |
 | <img class="tl-icon" src="../assets/coins/STRK.svg" alt=""> [STRK](026-strk.md) | 26 | long (2x) | Rebuy mode (64) | 23 Dec 04:06 | 4.0 h | +2.1 % | <span class="pos">+18.05</span> | Profit trail (band 2) |
-| <img class="tl-icon" src="../assets/coins/AAVE.svg" alt=""> [AAVE](025-aave.md) | 25 | long (2x) | Scalp mode (171) | 20 Dec 13:11 | 3.9 days | open | <span class="neg">–</span> | open |
+| <img class="tl-icon" src="../assets/coins/AAVE.svg" alt=""> [AAVE](025-aave.md) | 25 | long (2x) | Scalp mode (171) | 20 Dec 13:11 | 4.9 days | +2.3 % | <span class="pos">+58.79</span> | Exit signal |
 | <img class="tl-icon" src="../assets/coins/NEAR.svg" alt=""> [NEAR](024-near.md) | 24 | short (2x) | Scalp mode (669) | 20 Dec 10:51 | 4.2 h | +0.7 % | <span class="pos">+17.82</span> | Profit trail (band 0) |
 | <img class="tl-icon" src="../assets/coins/STRK.svg" alt=""> [STRK](023-strk.md) | 23 | long (2x) | Scalp mode (173) | 19 Dec 10:26 | 28 min | +1.5 % | <span class="pos">+39.05</span> | Profit trail (band 1) |
 | <img class="tl-icon" src="../assets/coins/SUI.svg" alt=""> [SUI](022-sui.md) | 22 | short (2x) | Scalp mode (669) | 16 Dec 09:20 | 3.1 h | +0.4 % | <span class="pos">+9.79</span> | Profit trail (band 0) |

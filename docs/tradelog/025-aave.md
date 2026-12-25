@@ -1,13 +1,13 @@
-# <img class="tl-icon-lg" src="../../assets/coins/AAVE.svg" alt=""> AAVE long · open
+# <img class="tl-icon-lg" src="../../assets/coins/AAVE.svg" alt=""> AAVE long · +58.79 USDC
 
 *Trade 25 · tag 171 · Scalp mode · 2x · dry-run (paper money)*
 
 | Result | Price move | On stake | Duration | Exit |
 |---|---|---|---|---|
-| open | – | – | 3.9 days | Still open |
+| +58.79 USDC | +2.3 % | +4.6 % | 4.9 days | Exit signal |
 
 <div class="tl-figure">
-<svg class="tl-chart" viewBox="0 0 680 210" role="img" aria-label="Price of AAVE around the trade"><rect x="125.3" y="12" width="490.7" height="172" fill="#f7eff0"/><line x1="8" x2="616" y1="172.2" y2="172.2" stroke="#e6e4df" stroke-width="1"/><text x="622" y="175.2" font-size="10" fill="#8a8a8f">89.22</text><line x1="8" x2="616" y1="98.0" y2="98.0" stroke="#e6e4df" stroke-width="1"/><text x="622" y="101.0" font-size="10" fill="#8a8a8f">93.07</text><line x1="8" x2="616" y1="23.9" y2="23.9" stroke="#e6e4df" stroke-width="1"/><text x="622" y="26.9" font-size="10" fill="#8a8a8f">96.92</text><polyline points="8.0,45.5 13.3,47.4 18.6,40.9 23.9,63.4 29.1,57.0 34.4,54.5 39.7,47.9 45.0,42.4 50.3,32.0 55.6,32.3 60.9,28.7 66.2,35.8 71.4,54.1 76.7,55.6 82.0,56.6 87.3,54.0 92.6,54.3 97.9,57.2 103.2,49.2 108.5,48.2 113.7,53.2 119.0,51.2 124.3,46.1 129.6,23.9 134.9,57.1 140.2,68.6 145.5,57.9 150.7,55.6 156.0,48.3 161.3,49.7 166.6,60.0 171.9,71.7 177.2,87.1 182.5,72.1 187.8,89.6 193.0,91.0 198.3,103.6 203.6,96.0 208.9,83.0 214.2,77.2 219.5,81.4 224.8,84.4 230.1,97.3 235.3,85.8 240.6,88.1 245.9,87.8 251.2,106.0 256.5,109.4 261.8,115.2 267.1,121.1 272.3,124.9 277.6,133.5 282.9,125.9 288.2,129.1 293.5,138.0 298.8,133.4 304.1,126.5 309.4,123.8 314.6,127.0 319.9,120.3 325.2,108.4 330.5,95.9 335.8,106.3 341.1,132.4 346.4,129.7 351.7,136.1 356.9,118.0 362.2,121.2 367.5,111.8 372.8,130.0 378.1,131.8 383.4,139.2 388.7,139.7 393.9,148.7 399.2,160.8 404.5,172.1 409.8,165.9 415.1,155.8 420.4,107.7 425.7,79.6 431.0,78.7 436.2,105.6 441.5,119.2 446.8,139.4 452.1,151.4 457.4,163.0 462.7,152.7 468.0,149.7 473.3,142.0 478.5,141.3 483.8,145.8 489.1,133.8 494.4,143.5 499.7,143.2 505.0,144.9 510.3,165.3 515.5,169.8 520.8,166.9 526.1,154.0 531.4,130.5 536.7,120.2 542.0,126.5 547.3,113.7 552.6,126.8 557.8,122.5 563.1,112.4 568.4,110.2 573.7,111.8 579.0,120.6 584.3,120.9 589.6,125.2 594.9,107.8 600.1,116.4 605.4,98.4 610.7,77.5 616.0,73.5" fill="none" stroke="#1c1c1e" stroke-width="1.3" stroke-linejoin="round"/><circle cx="125.3" cy="24.9" r="4" fill="#7b2335"><title>Entry 96.868</title></circle><text x="55.6" y="202" font-size="10" fill="#8a8a8f" text-anchor="middle">20 Dec</text><text x="182.5" y="202" font-size="10" fill="#8a8a8f" text-anchor="middle">21 Dec</text><text x="309.4" y="202" font-size="10" fill="#8a8a8f" text-anchor="middle">22 Dec</text><text x="436.2" y="202" font-size="10" fill="#8a8a8f" text-anchor="middle">23 Dec</text><text x="563.1" y="202" font-size="10" fill="#8a8a8f" text-anchor="middle">24 Dec</text></svg>
+<svg class="tl-chart" viewBox="0 0 680 210" role="img" aria-label="Price of AAVE around the trade"><rect x="126.2" y="12" width="489.8" height="172" fill="#f7eff0"/><line x1="8" x2="616" y1="172.2" y2="172.2" stroke="#e6e4df" stroke-width="1"/><text x="622" y="175.2" font-size="10" fill="#8a8a8f">89.22</text><line x1="8" x2="616" y1="98.0" y2="98.0" stroke="#e6e4df" stroke-width="1"/><text x="622" y="101.0" font-size="10" fill="#8a8a8f">94.15</text><line x1="8" x2="616" y1="23.9" y2="23.9" stroke="#e6e4df" stroke-width="1"/><text x="622" y="26.9" font-size="10" fill="#8a8a8f">99.08</text><polyline points="8.0,68.0 12.2,66.5 16.4,62.4 20.6,69.3 24.8,68.7 29.0,70.0 33.2,73.3 37.4,74.8 41.5,69.7 45.7,87.3 49.9,82.2 54.1,80.3 58.3,75.2 62.5,70.8 66.7,62.8 70.9,63.0 75.1,60.1 79.3,65.7 83.5,80.0 87.7,81.2 91.9,81.9 96.1,79.9 100.2,80.1 104.4,82.4 108.6,76.2 112.8,75.4 117.0,79.3 121.2,77.7 125.4,73.7 129.6,56.4 133.8,82.3 138.0,91.3 142.2,82.9 146.4,81.2 150.6,75.4 154.8,76.5 159.0,84.6 163.1,93.8 167.3,105.8 171.5,94.0 175.7,107.7 179.9,108.8 184.1,118.6 188.3,112.7 192.5,102.5 196.7,98.0 200.9,101.3 205.1,103.6 209.3,113.7 213.5,104.8 217.7,106.5 221.8,106.3 226.0,120.5 230.2,123.2 234.4,127.7 238.6,132.3 242.8,135.2 247.0,142.0 251.2,136.1 255.4,138.5 259.6,145.4 263.8,141.9 268.0,136.5 272.2,134.4 276.4,136.9 280.6,131.6 284.7,122.4 288.9,112.6 293.1,120.7 297.3,141.1 301.5,139.0 305.7,144.0 309.9,129.9 314.1,132.3 318.3,125.0 322.5,139.3 326.7,140.7 330.9,146.4 335.1,146.8 339.3,153.9 343.4,163.3 347.6,172.1 351.8,167.2 356.0,159.4 360.2,121.8 364.4,99.9 368.6,99.2 372.8,120.2 377.0,130.8 381.2,146.5 385.4,156.0 389.6,165.0 393.8,157.0 398.0,154.6 402.2,148.6 406.3,148.1 410.5,151.6 414.7,142.2 418.9,149.8 423.1,149.5 427.3,150.9 431.5,166.8 435.7,170.3 439.9,168.1 444.1,158.0 448.3,139.6 452.5,131.6 456.7,136.5 460.9,126.5 465.0,136.7 469.2,133.4 473.4,125.5 477.6,123.8 481.8,125.0 486.0,131.9 490.2,132.2 494.4,135.5 498.6,121.9 502.8,128.6 507.0,114.6 511.2,98.2 515.4,95.1 519.6,97.2 523.8,87.4 527.9,90.0 532.1,92.0 536.3,83.1 540.5,72.7 544.7,82.8 548.9,79.4 553.1,100.9 557.3,120.5 561.5,111.4 565.7,107.2 569.9,99.1 574.1,94.7 578.3,94.7 582.5,92.5 586.6,103.1 590.8,94.9 595.0,95.5 599.2,86.1 603.4,89.6 607.6,69.3 611.8,56.3 616.0,56.7" fill="none" stroke="#1c1c1e" stroke-width="1.3" stroke-linejoin="round"/><circle cx="126.2" cy="57.2" r="4" fill="#7b2335"><title>Entry 96.868</title></circle><text x="70.9" y="202" font-size="10" fill="#8a8a8f" text-anchor="middle">20 Dec</text><text x="171.5" y="202" font-size="10" fill="#8a8a8f" text-anchor="middle">21 Dec</text><text x="272.2" y="202" font-size="10" fill="#8a8a8f" text-anchor="middle">22 Dec</text><text x="372.8" y="202" font-size="10" fill="#8a8a8f" text-anchor="middle">23 Dec</text><text x="473.4" y="202" font-size="10" fill="#8a8a8f" text-anchor="middle">24 Dec</text><text x="574.1" y="202" font-size="10" fill="#8a8a8f" text-anchor="middle">25 Dec</text></svg>
 <p class="tl-legend"><span class="dot"></span> entry &nbsp; <span class="sq"></span> exit &nbsp; <span class="band"></span> trade open</p></div>
 
 ## Why the trade was taken
@@ -33,7 +33,7 @@ At the moment of entry (20 Dec 13:11 UTC):
 |---|---|---|
 | Change last 24 h | -0.3 % | -1.7 % |
 | Change last 7 days | +6.5 % | -2.9 % |
-| Versus long-term average (daily EMA) | -17.6 % | -32.9 % |
+| Versus long-term average (daily EMA) | -17.7 % | -32.9 % |
 | Hourly volatility (ATR 14) | 0.67 % | 0.60 % |
 | Hourly RSI (14) | 52 | 45 |
 
@@ -44,10 +44,11 @@ AAVE was below its long-term average (downtrend); BTC was below its long-term av
 | Time (UTC) | Order | Price | Amount | Value (USDC) |
 |---|---|---|---|---|
 | 20 Dec 13:11 | Entry | 96.87 | 26.4 | 2557.32 |
+| 25 Dec 10:40 | Exit (exit long scalp 1 1 1) | 99.08 | 26.4 | 2615.74 |
 
 | | Price move | When |
 |---|---|---|
-| Best moment | +0.2 % | 20 Dec 13:35 |
+| Best moment | +2.4 % | 25 Dec 10:40 |
 | Worst moment | -8.6 % | 22 Dec 18:20 |
 | Doom stop would have been at | 77.49 | – |
 
@@ -55,12 +56,15 @@ AAVE was below its long-term average (downtrend); BTC was below its long-term av
 
 ## How the trade ended
 
-**Still open** — The trade is still open.
+**Exit signal** — One of NFI8's exit signals: an RSI extreme combined with price outside its Bollinger band, while in profit.
+
+Exit reason in the bot: `exit_long_scalp_1_1_1 ( 171 )`
 
 ## Evaluation
 
+- Best moment +2.4 % (price, vs average entry); the trade kept +2.3 %, about 97 % of that move.
 - It first went -8.6 % against the position before turning.
-- Against the long-term trend of AAVE (-17.6 % vs its 200-day average).
+- Against the long-term trend of AAVE (-17.7 % vs its 200-day average).
 - E1 (NFI8ExitPlus) was live for this trade.
 
 **Possible improvements for NFI8**

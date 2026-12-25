@@ -527,7 +527,7 @@ def main():
     pdir.mkdir(parents=True, exist_ok=True)
     for t in trades_from_db(db):
         fp = fdir / f"{t['id']:03d}.json"
-        if fp.exists() and not t["is_open"] and not force:
+        if fp.exists() and not t["is_open"] and not force and not json.loads(fp.read_text()).get("is_open"):
             continue
         if not t["orders"]:
             continue

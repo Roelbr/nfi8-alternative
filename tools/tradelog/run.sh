@@ -21,11 +21,13 @@ cp "$BOT_DIR/NostalgiaForInfinityX8.py" "$WORK/nfi/"
 
 # 2. coins that need (new) facts: open trades and closed trades without a facts file
 COINS=$(python3 - "$WORK/db" "$REPO/data/tradelog" <<'PY'
-import sqlite3, sys, os
+import json, sqlite3, sys, os
 con = sqlite3.connect(sys.argv[1])
 need = set()
 for tid, pair, is_open in con.execute("select id, pair, is_open from trades"):
-    if is_open or not os.path.exists(f"{sys.argv[2]}/{tid:03d}.json"):
+    fp = f"{sys.argv[2]}/{tid:03d}.json"
+    # rebuild open trades, new trades, and trades that closed after their page was made
+    if is_open or not os.path.exists(fp) or json.load(open(fp)).get("is_open"):
         need.add(pair.split("/")[0])
 print(" ".join(sorted(need)))
 PY
