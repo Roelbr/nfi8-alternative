@@ -1,0 +1,87 @@
+{
+ "trading_mode": "spot",
+ "max_open_trades": 6,
+ "stake_currency": "USDT",
+ "stake_amount": "unlimited",
+ "tradable_balance_ratio": 0.99,
+ "dry_run": true,
+ "dry_run_wallet": 10000,
+ "fiat_display_currency": "",
+ "unfilledtimeout": {
+  "entry": 3,
+  "exit": 2,
+  "exit_timeout_count": 0,
+  "unit": "minutes"
+ },
+ "entry_pricing": {
+  "price_side": "other",
+  "use_order_book": true,
+  "order_book_top": 1,
+  "price_last_balance": 0,
+  "check_depth_of_market": {
+   "enabled": false,
+   "bids_to_ask_delta": 1
+  }
+ },
+ "exit_pricing": {
+  "price_side": "other",
+  "use_order_book": true,
+  "order_book_top": 1
+ },
+ "exchange": {
+  "name": "binance",
+  "key": "",
+  "secret": "",
+  "pair_whitelist": [
+   "BTC/USDT",
+   "ETH/USDT",
+   "SOL/USDT",
+   "XRP/USDT",
+   "HYPE/USDT",
+   "SUI/USDT",
+   "DOGE/USDT",
+   "ENA/USDT",
+   "BERA/USDT",
+   "ADA/USDT",
+   "AAVE/USDT",
+   "BNB/USDT",
+   "AVAX/USDT",
+   "CRV/USDT",
+   "LINK/USDT",
+   "ONDO/USDT",
+   "WIF/USDT",
+   "LTC/USDT",
+   "TAO/USDT",
+   "WLD/USDT",
+   "KAITO/USDT",
+   "LDO/USDT",
+   "JUP/USDT",
+   "PENDLE/USDT",
+   "ZRO/USDT",
+   "HBAR/USDT",
+   "MOVE/USDT",
+   "VIRTUAL/USDT",
+   "SEI/USDT",
+   "INJ/USDT",
+   "TRX/USDT",
+   "XLM/USDT",
+   "APT/USDT",
+   "UNI/USDT",
+   "PENGU/USDT"
+  ],
+  "pair_blacklist": []
+ },
+ "pairlists": [
+  {
+   "method": "StaticPairList"
+  }
+ ],
+ "dataformat_ohlcv": "feather",
+ "internals": {
+  "process_throttle_secs": 5
+ },
+ "grinding_enable": true,
+ "bot_name": "bt",
+ "initial_state": "running",
+ "force_entry_enable": false
+}
