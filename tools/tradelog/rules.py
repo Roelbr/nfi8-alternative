@@ -120,6 +120,14 @@ ENTRY = {
         ("RSI (3)", c("RSI_3"), ">", k(10), "not in free fall"),
         ("RSI (3), 15m", c("RSI_3_15m"), ">", k(20), "not in free fall on 15 minutes"),
     ]),
+    163: ("Condition #163 — Scalp mode (long)", [
+        ("RSI (14)", c("RSI_14"), "<", k(30), "oversold"),
+        ("Aroon up (14)", c("AROONU_14"), "<", k(25), "no new highs lately"),
+        ("Aroon down (14)", c("AROOND_14"), ">", k(75), "fresh lows: a clear dip"),
+        ("Stochastic RSI K", c("STOCHRSIk_14_14_3_3"), "<", k(20), "short-term oversold"),
+        ("EMA 9 vs EMA 26 × 0.982", c("EMA_9"), "<", lambda r, p, h: r["EMA_26"] * 0.982, "fast average more than 1.8 % below the slow one"),
+        ("Close vs SMA 9", c("close"), "<", c("SMA_9"), "still below its 9-candle average"),
+    ]),
     171: ("Condition #171 — Pump hunter (long)", [
         ("Change over 24 h (ROC 288, %)", c("ROC_288"), "<", k(8), "not already pumped"),
         ("Close vs open × 1.002", c("close"), ">", lambda r, p, h: r["open"] * 1.002, "a green candle with a real body"),
