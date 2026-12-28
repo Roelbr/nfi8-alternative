@@ -34,7 +34,8 @@
   "system_v4_stop_threshold_futures_rebuy": 0.40,
   "system_v4_stop_threshold_rapid_futures": 0.40,
   "system_v4_stop_threshold_scalp_futures": 0.40,
-  "bad_trade_controller_stale_min_age_days": 14.0},
+  "bad_trade_controller_stale_min_age_days": 14.0,
+  "bad_trade_controller_stale_exit_enable": true},
   // NFI8ExitPlus variant E1 (backtest 2026-12-17, ~/nfi8-exit-plus): once the best 5m close since the
   // last entry is 1 % above the average entry, exit on a pullback of 1.5 x ATR(14, 1h) (0.5-2 %, x0.6
   // above 2 %), or when profit falls back to +0.3 %. Price moves, unleveraged. Strategy is set with

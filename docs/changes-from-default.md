@@ -20,6 +20,7 @@ which are not published.
 | `system_v4_stop_threshold_rapid_futures` | 0.35 | **0.40** | Same cap for rapid mode. | 2026-12-06 |
 | `system_v4_stop_threshold_scalp_futures` | 0.35 | **0.40** | Same cap for scalp mode. | 2026-12-06 |
 | `bad_trade_controller_stale_min_age_days` | 100 days | **14 days** | Suggested by the NFI developer: close trades that go nowhere for two weeks. | 2026-12-06 |
+| `bad_trade_controller_stale_exit_enable` | off (since NFI v18.1.46) | **on** | Without it the 14 days above do nothing. BT-15: fired 3 times in 20 months, cut two shorts that later went 64-85 % against the position. | 2026-12-28 |
 | `nfi_advanced_mode` | off | **on** | Required for NFI8 to accept the overrides above. | 2026-12-04 |
 
 DCA, grinding and de-risk stay as NFI8 designed them (`position_adjustment_enable: true`,

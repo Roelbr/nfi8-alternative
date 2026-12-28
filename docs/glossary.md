@@ -4,7 +4,7 @@
 |---|---|
 | **NFI8** | NostalgiaForInfinityX8, an open-source Freqtrade strategy by iterativ. It buys dips with many entry signals ("tags") and manages trades with rebuys, grinding and de-risking. |
 | **Tag** | The number of the entry signal that opened a trade (e.g. 141 = "top coins" mode). The tag decides which exit rules apply. |
-| **Variant D** | Our risk settings for NFI8: DCA on, 2x leverage, doom stops 0.40, stale exit after 14 days. |
+| **Variant D** | Our risk settings for NFI8: DCA on, 2x leverage, doom stops 0.40, stale exit after 14 days (on again since 2026-12-28). |
 | **E1** | Our exit addition: profit lock and ATR trailing exit (`NFI8ExitPlus`). |
 | **Doom stop** | NFI8's hard stop. With threshold 0.40 the trade closes when the whole trade has lost 40 % of the *first* entry's margin, about -20 % price at 2x without rebuys. Rebuys make the price stop tighter, never the USDC loss larger. |
 | **DCA / rebuy** | Buying more when the price falls, to lower the average entry price. |

@@ -24,12 +24,12 @@ later row that says so.
 | 2026-12-23 | **Move from Freqtrade Ultimate to official Freqtrade 2026.11** with a small, separate set of additions. Decided 2026-12-19. | The fork has one maintainer and lags the official releases; its shared cache has little use with one bot. Same 66 entries in the backtest. | BT-13, [The engine](engine.md) |
 | 2026-12-23 | **E1 shadow on the live price, log only.** After STRK (trade 26) gave back 2.7 % before NFI8 sold, the question was whether E1 should watch the live price instead of closed 5m candles. | Not switched: the backtests (BT-11, BT-12) tested closed candles, and the live price makes a trail sell on short dips that recover. The shadow records what the live-price version would have done, so a later choice rests on own trades. |
 | 2026-12-23 | **News shadow, log only.** NFI8 only reads prices and volumes; NFIForge showed locks on SUI (hack) and XMR (delisting) while the bot could still enter them, and rebuy mode can keep buying a coin that falls after a hack. | Plan for go-live: NFIForge/BTCGate locks as the source, Freqtrade's own `RemotePairList` in blacklist mode for new trades, and a check in the strategy against rebuys. First a few weeks log only, to see whether it would have protected or only skipped good trades. Not chosen: an AI reading the news, or trading on news sentiment. |
+| 2026-12-28 | **Stale exit back on** (`bad_trade_controller_stale_exit_enable: true`, 14 days). | It does not reduce profit but stops a losing trade in the odd case (BT-15: 3 exits in 20 months; two of them were shorts that later went 64-85 % against the position). The NFI default (off) had silently made my 14 days useless. | BT-15 |
 
 ## Open before going live
 
 - Exchange stop-loss as safety net; DB backup; down alert.
 - Tag 120: re-test as-is / disabled / with `grind_mode_stop_enable`.
-- Re-test the stale exit on and off on the NFI8 version of that moment.
 - Prove official Freqtrade with my additions in dry-run first, and review the code that only acts
   live (positions closed by the exchange) — see [The engine](engine.md).
 - Top 60 with E1: reconsider for phase 2, once live E1 exits match the backtest (BT-12).

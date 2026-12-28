@@ -1,0 +1,10 @@
+OFF HL 20250801-20251201 rc=0 │ Total profit % │ 60.30% │
+OFF HL 20250401-20250801 rc=0 │ Total profit % │ 10.09% │
+OFF HL 20251201-20260401 rc=0 │ Total profit % │ 20.35% │
+ON HL 20250401-20250801 rc=0 │ Total profit % │ 10.09% │
+OFF HL 20260401-20260805 rc=0 │ Total profit % │ 13.79% │
+ON HL 20250801-20251201 rc=0 │ Total profit % │ 60.30% │
+ON HL 20251201-20260401 rc=0 │ Total profit % │ 20.35% │
+OFF BN 20260805-20261217 rc=0 │ Total profit % │ 42.01% │
+ON HL 20260401-20260805 rc=0 │ Total profit % │ 13.63% │
+ON BN 20260805-20261217 rc=0 │ Total profit % │ 42.01% │
