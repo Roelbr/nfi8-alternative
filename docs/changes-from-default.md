@@ -13,7 +13,7 @@ which are not published.
 
 | Setting | NFI8 default | Mine | Why | Since |
 |---|---|---|---|---|
-| `futures_mode_leverage` (also rebuy and grind mode) | 3x | **2x** | Smaller losses per trade, more room before liquidation. | 2026-12-04 |
+| `futures_mode_leverage` (also rebuy and grind mode) | 3x | **2x** | Smaller losses per trade, more room before liquidation. Since NFI v18.1.100 NFI caps every trade at half the coin's maximum, rounded down: coins with at most 3x on Hyperliquid trade at 1x (kept, 2026-12-29). | 2026-12-04 |
 | `system_v4_stops_enable` | off | **on** | NFI8 runs without any stop by default. The doom stop caps the loss of one trade. | 2026-12-04 |
 | `system_v4_stop_threshold_doom_futures` | 0.35 (unused while stops are off) | **0.40** | Max loss per trade ≈ 40 % of the first entry's margin, about 5 % of the wallet. | 2026-12-06 |
 | `system_v4_stop_threshold_futures_rebuy` | 1.75 | **0.40** | Same cap for rebuy mode, which otherwise allows a much larger loss. | 2026-12-06 |
