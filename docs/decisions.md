@@ -29,6 +29,7 @@ later row that says so.
 
 ## Open before going live
 
+- News locks: BT-16 found no value in a full blacklist; decide between nothing and a narrow block (delistings and hacks, new longs and long rebuys only).
 - Exchange stop-loss as safety net; DB backup; down alert.
 - Tag 120: re-test as-is / disabled / with `grind_mode_stop_enable`.
 - Prove official Freqtrade with my additions in dry-run first, and review the code that only acts
