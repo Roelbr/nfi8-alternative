@@ -7,7 +7,7 @@ State on 2026-12-23. Keep this page in step with the bot.
 | Layer | Setting | File |
 |---|---|---|
 | Exchange | Hyperliquid perpetual futures, USDC, isolated margin | — |
-| Engine | official Freqtrade 2026.11 + my additions (own image `freqtrade-nfi8:2026.11-3`) | [The engine](engine.md) |
+| Engine | official Freqtrade 2026.11 + my additions (own image `freqtrade-nfi8:2026.11-4`) | [The engine](engine.md) |
 | Strategy | `NFI8ExitPlus` = NostalgiaForInfinityX8 + profit lock + ATR trailing exit, variant **E1** | [`strategy/NFI8ExitPlus.py`](https://github.com/roelbr/nfi8-alternative/blob/main/strategy/NFI8ExitPlus.py) |
 | Risk (variant D) | DCA, grinding and de-risk on; stake `unlimited`; 6 slots; leverage 2x (1x on coins where Hyperliquid allows at most 3x: NFI caps at half the maximum since v18.1.100); doom stops 0.40 (all four); stale exit on after 14 days (NFI default off; re-enabled 2026-12-28, BT-15) | [`configs/variant-e1.json`](https://github.com/roelbr/nfi8-alternative/blob/main/configs/variant-e1.json) |
 | Second dry-run bot (since 2026-12-30) | same strategy and config with a **500 USDC** wallet, the planned go-live size, next to the 10 000 USDC bot; no Telegram. Shows which small rebuy and de-risk steps fall below Hyperliquid's 10 USD minimum and how far the two bots drift apart | `docker-compose.yml` service `freqtrade_500`, `user_data_500/` |
