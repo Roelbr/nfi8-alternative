@@ -44,7 +44,10 @@ closed +26.
 On these data a blacklist of all locks would only have cost profit (0.7 to 5.5 %); the developer's doubt
 is supported. If I add anything at go-live it would be a narrow insurance: **delistings and hacks only,
 blocking new longs and long rebuys** (in NFI8ExitPlus, not a RemotePairList), which cost nothing in these
-backtests. Not decided yet; the news shadow keeps logging in the dry run.
+backtests.
+
+**Decision (2026-12-30): no news blocking at go-live**, not even the narrow version: every addition
+makes the system more complex, and the doom stop already caps the rare bad case.
 
 ## Limits
 
