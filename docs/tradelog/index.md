@@ -9,11 +9,11 @@ Every trade of the bot, with the same structure: why it was taken, the market, h
 
 | Trades | Won | Total (USDC) | Average | Best | Worst | Doom stops | Open now |
 |---|---|---|---|---|---|---|---|
-| 31 | 29 (94 %) | +460.44 | +14.85 | +80.57 | -161.27 | 1 | 1 |
+| 32 | 30 (94 %) | +473.82 | +14.81 | +80.57 | -161.27 | 1 | 2 |
 
 | Avg result (price) | Avg on stake | Avg duration |
 |---|---|---|
-| +0.34 % | +0.82 % | 14.6 h |
+| +0.36 % | +0.83 % | 14.3 h |
 
 *Avg result = average price move against the average entry; avg on stake = the same at the trade's leverage.*
 
@@ -21,9 +21,11 @@ Every trade of the bot, with the same structure: why it was taken, the market, h
 
 | Coin | # | Side | Mode (tag) | Opened (UTC) | Duration | Result | USDC | Exit |
 |---|---|---|---|---|---|---|---|---|
+| <img class="tl-icon" src="../assets/coins/VVV.svg" alt=""> [VVV](034-vvv.md) | 34 | long (1x) | Scalp mode (173) | 31 Dec 10:20 | 36 min | open | <span class="neg">–</span> | open |
+| <img class="tl-icon" src="../assets/coins/BANANA.svg" alt=""> [BANANA](033-banana.md) | 33 | long (1x) | Normal mode (1) | 30 Dec 21:23 | 7.8 h | +1.0 % | <span class="pos">+13.38</span> | Profit trail (band 1) |
 | <img class="tl-icon" src="../assets/coins/ENA.svg" alt=""> [ENA](032-ena.md) | 32 | short (2x) | Scalp mode (669) | 29 Dec 17:50 | 1.1 h | +1.1 % | <span class="pos">+27.13</span> | Profit trail (band 1) |
 | <img class="tl-icon" src="../assets/coins/FOGO.svg" alt=""> [FOGO](031-fogo.md) | 31 | long (1x) | Scalp mode (163) | 29 Dec 15:40 | 10 min | +0.1 % | <span class="pos">+1.72</span> | Profit trail (band 0) |
-| <img class="tl-icon" src="../assets/coins/MOVE.svg" alt=""> [MOVE](030-move.md) | 30 | long (1x) | Scalp mode (163) | 27 Dec 00:35 | 3.4 days | open | <span class="neg">–</span> | open |
+| <img class="tl-icon" src="../assets/coins/MOVE.svg" alt=""> [MOVE](030-move.md) | 30 | long (1x) | Scalp mode (163) | 27 Dec 00:35 | 4.4 days | open | <span class="neg">–</span> | open |
 | <img class="tl-icon" src="../assets/coins/ZEC.svg" alt=""> [ZEC](029-zec.md) | 29 | short (2x) | Rapid mode (605) | 24 Dec 10:20 | 10.0 h | +0.6 % | <span class="pos">+14.27</span> | Rapid exit |
 | <img class="tl-icon" src="../assets/coins/ZEC.svg" alt=""> [ZEC](028-zec.md) | 28 | short (2x) | Rapid mode (605) | 24 Dec 10:15 | 1 min | +1.1 % | <span class="pos">+27.52</span> | Main exit signal |
 | <img class="tl-icon" src="../assets/coins/ZEC.svg" alt=""> [ZEC](027-zec.md) | 27 | long (2x) | Top coins mode (141 142) | 23 Dec 14:43 | 36 min | -1.5 % | <span class="neg">-37.84</span> | E1 profit lock |

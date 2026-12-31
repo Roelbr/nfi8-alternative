@@ -51,6 +51,12 @@ def k(v):
 
 
 ENTRY = {
+    1: ("Condition #1 — Normal mode (long)", [
+        ("EMA 26 vs EMA 12", c("EMA_26"), ">", c("EMA_12"), "the fast average is below the slow one: a downswing"),
+        ("Gap EMA 26 − EMA 12", lambda r, p, h: r["EMA_26"] - r["EMA_12"], ">", lambda r, p, h: r["open"] * 0.034, "a deep drop (> 3.4 % of the price)"),
+        ("Same gap one candle earlier", lambda r, p, h: p["EMA_26"] - p["EMA_12"], ">", lambda r, p, h: r["open"] / 100, "the drop was already under way (> 1 %)"),
+        ("Close vs lower Bollinger band × 0.999", c("close"), "<", lambda r, p, h: r["BBL_20_2.0"] * 0.999, "closing below the band: stretched to the downside"),
+    ]),
     2: ("Condition #2 — Normal mode (long)", [
         ("Aroon up (14)", c("AROONU_14"), "<", k(30), "no new highs lately: the coin is weak"),
         ("Stochastic RSI K", c("STOCHRSIk_14_14_3_3"), "<", k(30), "short-term oversold"),
