@@ -1,0 +1,4 @@
+base  compounded +301 %  blocks [14, 88, 42, 32]  max DD 19.2 %  trades 311  win 97 %  abandon 0 (+0)  worst -1213  force-closed at block end 12 (-5671)
+0.10  compounded +196 %  blocks [20, 68, 15, 27]  max DD 6.8 %  trades 323  win 86 %  abandon 44 (-7198)  worst -224  force-closed at block end 4 (+304)
+0.20  compounded +320 %  blocks [32, 77, 42, 27]  max DD 7.8 %  trades 322  win 94 %  abandon 16 (-5651)  worst -447  force-closed at block end 5 (+121)
+0.40  compounded +310 %  blocks [23, 95, 42, 21]  max DD 16.7 %  trades 321  win 96 %  abandon 9 (-6203)  worst -919  force-closed at block end 5 (+157)

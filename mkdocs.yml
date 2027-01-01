@@ -51,6 +51,7 @@ nav:
       - 2026-12-28 Stale exit on or off: studies/2026-12-28-stale-exit.md
       - 2026-12-28 Ten years ahead (projection): studies/2026-12-28-ten-year-projection.md
       - 2026-12-30 News locks vs backtest trades: studies/2026-12-30-news-locks.md
+      - 2027-01-01 A simple whole-trade stop (stake_abandon): studies/2027-01-01-stake-abandon.md
   - Journal:
       - journal/index.md
       - 2026-11-30 Starting: journal/2026-11-30-start.md
