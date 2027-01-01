@@ -63,9 +63,11 @@ Per block (profit %):
 
 - The drawdown counts **closed** trades only. A trade deep under water while still open does not
   show, so the real drawdown is larger, most of all without a stop.
-- Without a stop, 12 trades were still open and deep in loss at the end of the blocks; the
-  backtest force-closed them for -5 671 in total. Live they might have recovered or sunk further.
-  This favours the stop a little.
+- Trades still open at the end of a block are force-closed by the backtest. Without a stop that
+  was 12 trades for -5 671 net; the **10 losing ones** among them stood at **-6 198**. With
+  stake_abandon the open losers at the end were much smaller: 0.10: 2 trades, -152; 0.20: 3,
+  -377; 0.40: 3, -370. Live those trades might have recovered or sunk further, so this favours
+  the stop a little.
 - 16 months on one exchange is not much. Treat it as a hint, not proof.
 
 ## Decision
