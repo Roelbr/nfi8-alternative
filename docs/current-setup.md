@@ -47,6 +47,7 @@ argument and the volume. Previous files are kept as `*.bak-YYYYMMDD-HHMM`.
 ## Live E1 exits
 
 - 2026-12-23, trade 27 ZEC long (tags 141 142): `exit_xp_lock` at -1.4 % price (-37.83 USDC). Armed at a +1.1 % close; the next candle but one fell 1.5 % in five minutes and closed below the floor, so the lock sold below entry. The live-price shadow would have sold six minutes earlier at +0.3 %.
+- 2027-01-01, **first real-money trade** (NFI8-live, trade 1, WLD short, tag 562, 2x, stake 20.83 USDC): `exit_xp_lock` at +0.08 % price, +0.01 USDC after fees. It was 1.2 % in profit, then came back to the floor. The exchange stop was placed 10 s after entry and cancelled by Hyperliquid when the position closed.
 
 ## Daily routine
 
