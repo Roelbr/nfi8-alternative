@@ -21,7 +21,14 @@ its list of safe parameters:
 The trade closes with `exit_abandon_stake` once its **total** loss, including all grind and rebuy
 entries and partial exits, reaches the ratio times the stake of the **first** entry. In futures it
 is the margin, so leverage counts. It works for system v4 trades with `derisk_enable` on (the
-default). Grind-mode trades (tag 120) are left out.
+default). Trades with only grind-mode tags (120 long, 620 short) are left out, and rebuy-mode
+trades get more room: their loss is multiplied by 0.25 (the rebuy first entry is a quarter stake),
+so at 0.20 a rebuy trade closes at 80 % of its first entry's margin.
+
+!!! warning "It also acts on trades that are already open"
+    There is no "new trades only" switch. After a restart or config reload the bot closes every
+    open v4 trade that is already past the ratio. Check your open trades first, wait until the
+    bad ones are closed, or try it on a dry run.
 
 I left the other route, a plain Freqtrade `stoploss` with `stoploss_on_exchange`, out of the study.
 NFI8 vetoes bot-side stop-loss exits, and the Freqtrade stop is measured from the first entry price,
@@ -55,8 +62,9 @@ Per block (profit %):
 
 - **0.10 is too tight.** It fired 44 times and cut trades that NFI's grinds would have brought back:
   a third less profit, and the win rate dropped from 97 % to 86 %.
-- **0.20 looked best.** About the same profit as without a stop, but the drawdown dropped from
-  19 % to 8 % and the worst trade from -1 213 to -447.
+- **0.20 looked best here.** About the same profit as without a stop, but the drawdown dropped
+  from 19 % to 8 % and the worst trade from -1 213 to -447. The follow-up below shows that this
+  is too rosy.
 - **0.40 fired rarely** (9 times) and still left a drawdown of 17 %.
 
 ## Caveats
@@ -69,11 +77,32 @@ Per block (profit %):
   -377; 0.40: 3, -370. Live those trades might have recovered or sunk further, so this favours
   the stop a little.
 - 16 months on one exchange is not much. Treat it as a hint, not proof.
+- 5-minute candles without `--timeframe-detail 1m`. For a DCA strategy that flatters a stop like
+  this one (see the follow-up). Hyperliquid's API only serves a few days of 1-minute candles, so
+  I could not rerun it on 1m.
+
+## Follow-up from Discord (2027-01-02)
+
+A Discord user tested the same setting more thoroughly, with open trades counted in the drawdown:
+
+| Test | Without stop | stake_abandon 0.20 |
+|---|---|---|
+| Bybit, 3x, 12 periods 2021-2026 | profit 100 % (reference), avg DD 13.6 % | **21 % less profit**, avg DD 9.4 % |
+| Bybit, slump 21 Sep - 27 Dec 2026 (NFI version from before the slump) | -17 %, max DD 50 % | **+9 %**, max DD 21 % |
+| Replay of his live bot, 198 real trades since 8 Sep, 1m candles | — | worst drop 63 % smaller; result a bit better but still down (from one trade); 36 stops, **25 of which really closed in profit** |
+
+On 5-minute candles the same replay stopped only 27 trades and looked better, so 5m backtests
+flatter this stop.
+
+The conclusion, which I share: **don't expect more profit from it. It is insurance**: you give
+up some profit in good months (trades that would have recovered get cut) and it saves you in a
+bad one.
 
 ## Decision
 
 Nothing changes on my live bot: it runs variant D, whose doom stop (0.40 against the first entry)
-does much the same job. This page is for the Discord question. If you want a whole-trade stop on
-plain NFI8, 0.20 is the ratio I would start from, after a backtest of your own.
+does much the same job. If you want a whole-trade stop on plain NFI8, 0.20 is a reasonable
+ratio, but as insurance against a bad stretch, not for extra profit. Check your open trades before
+you switch it on.
 
 Harness and results: [`backtest/abandon/`](https://github.com/roelbr/nfi8-alternative/tree/main/backtest/abandon).
