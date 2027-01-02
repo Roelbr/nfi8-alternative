@@ -1,0 +1,102 @@
+311 trades, total +17567 USDC
+
+  tag side    n  win%     avg      sum   worst  DCA% maxE dur_d max_d   MAE%  exits
+  173 L      35    91   -50.9    -1783   -1025    14   19   0.3    69  -37.3  nfi_exit:32 still_open:3
+  102 L       2   100   +11.9      +24      +5     0    1   0.0     0   -0.7  nfi_exit:2
+  161 L       2   100   +19.2      +38     +11     0    1   0.4     1   -3.2  nfi_exit:2
+  502 S       1   100   +51.5      +51     +51   100    5   4.7     5  -15.3  nfi_exit:1
+   45 L       1   100   +52.1      +52     +52     0    1   0.8     1   -6.2  nfi_exit:1
+    1 L       1   100   +72.6      +73     +73     0    1   0.0     0   +0.0  nfi_exit:1
+   43 L       2   100   +41.3      +83     +24     0    1   0.1     0   -2.4  nfi_exit:2
+   65 L       3   100   +32.2      +97      +8     0    1   0.0     0   -5.6  nfi_exit:3
+  104 L       2   100   +48.3      +97     +18     0    1   0.1     0   -5.3  nfi_exit:2
+  162 L       3   100   +33.2     +100     +27     0    1   0.0     0   -4.9  nfi_exit:3
+  163 L       4   100   +28.5     +114     +15     0    1   0.1     0   -3.2  nfi_exit:4
+   41 L       2   100   +57.2     +114     +39     0    1   0.2     0   -4.3  nfi_exit:2
+    6 L       3   100   +52.4     +157     +20     0    1   0.2     1   -4.5  nfi_exit:3
+   46 L       2   100   +79.7     +159     +64     0    1   0.3     1   -4.5  nfi_exit:2
+    2 L       4   100   +46.9     +188      +3     0    1   0.0     0   -2.5  nfi_exit:4
+   47 L       3   100   +69.2     +207     +31     0    1   0.1     1   -5.0  nfi_exit:3
+  144 L       4   100   +56.3     +225     +18    50    4   1.4    22  -14.5  nfi_exit:4
+  542 S       2   100  +113.9     +228     +58     0    1   0.2     0   -9.5  nfi_exit:2
+   42 L       3   100   +78.2     +235      +3     0    1   0.1     0   -2.8  nfi_exit:3
+   62 L       8   100   +31.3     +250      +3    25    2   0.2     2  -16.6  nfi_exit:8
+    4 L       3   100   +98.7     +296     +22     0    1   0.0     0   -6.4  nfi_exit:3
+   44 L       1   100  +337.9     +338    +338     0    1   0.0     0   -0.7  nfi_exit:1
+    3 L       4   100  +138.0     +552     +35    25    2   0.1     0   -7.7  nfi_exit:4
+   64 L      20   100   +28.3     +565      +2    15    2   0.2     3   -6.8  nfi_exit:20
+   63 L       8   100   +85.4     +683      +3     0    1   0.0     0  -15.9  nfi_exit:8
+  120 L       4    75  +180.5     +722     -70   100   18  47.1    80  -31.9  still_open:3 nfi_exit:1
+  605 S      20   100   +42.3     +846     +13     5    2   0.1     3   -7.8  nfi_exit:20
+  562 S      27    93   +31.7     +855    -235    19    3   0.7    49  -12.8  nfi_exit:25 still_open:2
+  171 L      22   100   +53.4    +1174      +3     9    2   0.2     3   -7.5  nfi_exit:22
+  143 L       7   100  +182.8    +1279     +28    14   49   0.3    82  -73.8  nfi_exit:7
+  669 S      56    95   +25.5    +1427   -1068     9    5   0.2    40  -18.3  nfi_exit:53 still_open:3
+  103 L       4   100  +396.6    +1587    +194     0    1   0.0     0   -3.5  nfi_exit:4
+  141 L      15   100  +110.0    +1649     +15     7    2   0.1     1   -6.6  nfi_exit:15
+  142 L      18   100  +134.0    +2412      +3     6    2   0.1     3   -7.8  nfi_exit:18
+  145 L      15    93  +164.8    +2472   -1213     7    8   0.2    31  -11.8  nfi_exit:14 still_open:1
+
+== gave back >=1% then loss, no E1 exit: 9
+   base_20250801-20251201 HYPE L tag 145 2025-10-30 15:20 -1212.7 force_exit best +39.2%
+   base_20250401-20250801 ADA L tag 173 2025-05-23 18:55 -639.0 force_exit best +15.0%
+   base_20250401-20250801 FARTCOIN L tag 173 2025-07-23 19:20 -1024.8 force_exit best +20.6%
+   base_20250401-20250801 VIRTUAL L tag 173 2025-07-23 09:35 -983.3 force_exit best +27.7%
+   base_20260401-20260805 ETH S tag 669 2026-06-26 02:15 -1067.7 force_exit best +10.0%
+   base_20260401-20260805 LTC S tag 669 2026-06-26 02:15 -711.1 force_exit best +1.9%
+   base_20260401-20260805 XRP S tag 669 2026-06-28 22:55 -166.8 force_exit best +4.3%
+   base_20260401-20260805 ZEC S tag 562 2026-07-29 03:35 -234.6 force_exit best +4.8%
+   base_20250401-20250801 LTC L tag 120 2025-05-12 15:05 -69.8 force_exit best +9.3%
+
+== still open at block end: 12
+   base_20250801-20251201 HYPE L tag 145 2025-10-30 15:20 -1212.7 force_exit after 31 d, 8 entries
+   base_20250401-20250801 ADA L tag 173 2025-05-23 18:55 -639.0 force_exit after 69 d, 19 entries
+   base_20250401-20250801 FARTCOIN L tag 173 2025-07-23 19:20 -1024.8 force_exit after 8 d, 7 entries
+   base_20250401-20250801 VIRTUAL L tag 173 2025-07-23 09:35 -983.3 force_exit after 9 d, 8 entries
+   base_20260401-20260805 ETH S tag 669 2026-06-26 02:15 -1067.7 force_exit after 40 d, 4 entries
+   base_20260401-20260805 LTC S tag 669 2026-06-26 02:15 -711.1 force_exit after 40 d, 3 entries
+   base_20260401-20260805 XRP S tag 669 2026-06-28 22:55 -166.8 force_exit after 37 d, 5 entries
+   base_20260401-20260805 ZEC S tag 562 2026-07-29 03:35 -234.6 force_exit after 7 d, 2 entries
+   base_20260401-20260805 TRX S tag 562 2026-06-16 14:20 -88.6 force_exit after 49 d, 1 entries
+   base_20251201-20260401 UNI L tag 120 2026-02-11 23:55 +142.6 force_exit after 48 d, 6 entries
+   base_20250401-20250801 LTC L tag 120 2025-05-12 15:05 -69.8 force_exit after 80 d, 18 entries
+   base_20250801-20251201 CRV L tag 120 2025-10-15 20:35 +384.5 force_exit after 46 d, 13 entries
+
+== entry above average (averaging up): 55
+   base_20250401-20250801 ADA L tag 173 2025-05-23 18:55 -639.0 force_exit at 0.7373 vs avg 0.6033 (grind_1_entry)
+   base_20250401-20250801 ADA L tag 173 2025-05-23 18:55 -639.0 force_exit at 0.73984 vs avg 0.73453 (grind_2_entry)
+   base_20250401-20250801 ADA L tag 173 2025-05-23 18:55 -639.0 force_exit at 0.75123 vs avg 0.73627 (grind_1_entry)
+   base_20250401-20250801 ADA L tag 173 2025-05-23 18:55 -639.0 force_exit at 0.75064 vs avg 0.74605 (grind_3_entry)
+   base_20250401-20250801 ADA L tag 173 2025-05-23 18:55 -639.0 force_exit at 0.82977 vs avg 0.74721 (grind_1_entry)
+   base_20250401-20250801 ADA L tag 173 2025-05-23 18:55 -639.0 force_exit at 0.83187 vs avg 0.82785 (grind_2_entry)
+   base_20250801-20251201 AAVE S tag 669 2025-10-15 20:35 +13.7 exit_profit_short_scalp_t_0_1_m ( 669 ) at 234.37 vs avg 237.26 (grind_1_entry)
+   base_20250801-20251201 POPCAT S tag 562 2025-10-15 20:35 +65.5 exit_short_scalp_d_3_1 ( 562 669 ) at 0.15296 vs avg 0.15568 (grind_1_entry)
+   base_20250401-20250801 HYPE L tag 143 2025-04-02 22:10 +27.7 exit_long_tc_w_0_1 ( 143 ) at 11.129 vs avg 9.5192 (grind_1_entry)
+   base_20250401-20250801 HYPE L tag 143 2025-04-02 22:10 +27.7 exit_long_tc_w_0_1 ( 143 ) at 11.115 vs avg 11.088 (grind_2_entry)
+   base_20250401-20250801 HYPE L tag 143 2025-04-02 22:10 +27.7 exit_long_tc_w_0_1 ( 143 ) at 11.904 vs avg 11.097 (grind_1_entry)
+   base_20250401-20250801 HYPE L tag 143 2025-04-02 22:10 +27.7 exit_long_tc_w_0_1 ( 143 ) at 12.083 vs avg 11.882 (grind_2_entry)
+   base_20250401-20250801 HYPE L tag 143 2025-04-02 22:10 +27.7 exit_long_tc_w_0_1 ( 143 ) at 12.202 vs avg 11.947 (grind_1_entry)
+   base_20250401-20250801 HYPE L tag 143 2025-04-02 22:10 +27.7 exit_long_tc_w_0_1 ( 143 ) at 12.172 vs avg 12.113 (grind_1_entry)
+   base_20250401-20250801 HYPE L tag 143 2025-04-02 22:10 +27.7 exit_long_tc_w_0_1 ( 143 ) at 12.617 vs avg 12.152 (grind_1_entry)
+   base_20250401-20250801 HYPE L tag 143 2025-04-02 22:10 +27.7 exit_long_tc_w_0_1 ( 143 ) at 13.35 vs avg 12.452 (grind_1_entry)
+   base_20250401-20250801 HYPE L tag 143 2025-04-02 22:10 +27.7 exit_long_tc_w_0_1 ( 143 ) at 14.377 vs avg 13.323 (grind_1_entry)
+   base_20250401-20250801 HYPE L tag 143 2025-04-02 22:10 +27.7 exit_long_tc_w_0_1 ( 143 ) at 14.604 vs avg 14.342 (grind_2_entry)
+   base_20250401-20250801 HYPE L tag 143 2025-04-02 22:10 +27.7 exit_long_tc_w_0_1 ( 143 ) at 14.796 vs avg 14.427 (grind_1_entry)
+   base_20250401-20250801 HYPE L tag 143 2025-04-02 22:10 +27.7 exit_long_tc_w_0_1 ( 143 ) at 17.709 vs avg 14.666 (grind_1_entry)
+   base_20250401-20250801 HYPE L tag 143 2025-04-02 22:10 +27.7 exit_long_tc_w_0_1 ( 143 ) at 18.16 vs avg 17.587 (grind_1_entry)
+   base_20250401-20250801 HYPE L tag 143 2025-04-02 22:10 +27.7 exit_long_tc_w_0_1 ( 143 ) at 18.222 vs avg 18.136 (grind_2_entry)
+   base_20250401-20250801 HYPE L tag 143 2025-04-02 22:10 +27.7 exit_long_tc_w_0_1 ( 143 ) at 18.293 vs avg 18.174 (grind_5_entry)
+   base_20250401-20250801 HYPE L tag 143 2025-04-02 22:10 +27.7 exit_long_tc_w_0_1 ( 143 ) at 25.845 vs avg 18.186 (grind_1_entry)
+   base_20250401-20250801 HYPE L tag 143 2025-04-02 22:10 +27.7 exit_long_tc_w_0_1 ( 143 ) at 25.86 vs avg 25.405 (grind_2_entry)
+
+== churn (>= 20 orders in one trade): 5
+   base_20250401-20250801 ADA L tag 173 2025-05-23 18:55 -639.0 force_exit 19 entries / 17 exits
+   base_20250401-20250801 HYPE L tag 143 2025-04-02 22:10 +27.7 exit_long_tc_w_0_1 ( 143 ) 49 entries / 49 exits
+   base_20251201-20260401 BCH L tag 120 2025-12-10 03:25 +264.7 exit_long_grind_g ( 120 ) 15 entries / 12 exits
+   base_20250401-20250801 LTC L tag 120 2025-05-12 15:05 -69.8 force_exit 18 entries / 14 exits
+   base_20250801-20251201 CRV L tag 120 2025-10-15 20:35 +384.5 force_exit 13 entries / 12 exits
+
+== open > 14 days: 3
+   base_20250401-20250801 HYPE L tag 143 2025-04-02 22:10 +27.7 exit_long_tc_w_0_1 ( 143 ) 82 d, 49 entries
+   base_20260401-20260805 UNI L tag 144 2026-06-17 14:10 +117.9 exit_long_tc_w_2_1 ( 144 ) 22 d, 4 entries
+   base_20251201-20260401 BCH L tag 120 2025-12-10 03:25 +264.7 exit_long_grind_g ( 120 ) 32 d, 15 entries

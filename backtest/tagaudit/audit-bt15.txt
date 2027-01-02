@@ -1,0 +1,64 @@
+441 trades, total +14638 USDC
+
+  tag side    n  win%     avg      sum   worst  DCA% maxE dur_d max_d   MAE%  exits
+  173 L      35    86   -32.9    -1152    -611    14    4   0.3    13  -21.2  nfi_exit:21 xp_lock:6 xp_trail:5 doom:3
+  104 L       2    50    -3.6       -7     -25     0    1   0.0     0   -4.3  xp_lock:1 nfi_exit:1
+  502 S       1   100    +5.8       +6      +6     0    1   0.0     0   -1.7  xp_lock:1
+  161 L       2   100    +7.0      +14      +3     0    1   0.1     0   -0.5  xp_lock:1 nfi_exit:1
+   65 L       5    60    +7.3      +37     -28     0    1   0.0     0   -5.8  nfi_exit:2 xp_lock:2 xp_trail:1
+  102 L       2   100   +25.4      +51     +19     0    1   0.0     0   -0.7  xp_trail:2
+   45 L       1   100   +52.1      +52     +52     0    1   0.8     1   -6.2  nfi_exit:1
+  144 L       5    80   +10.9      +55     -18     0    1   0.1     0   -4.6  xp_lock:2 xp_trail:2 nfi_exit:1
+   46 L       3    67   +21.5      +64      -1     0    1   0.2     1   -4.5  xp_lock:2 nfi_exit:1
+   62 L       9    78   +10.5      +94      -0    11    2   0.1     0   -8.9  xp_lock:5 xp_trail:2 nfi_exit:2
+  162 L       3   100   +32.4      +97     +26     0    1   0.0     0   -4.9  nfi_exit:3
+  163 L       5    80   +20.3     +102      -2     0    1   0.1     0   -3.2  nfi_exit:4 xp_lock:1
+   43 L       3   100   +39.4     +118     +24     0    1   0.0     0   -2.4  nfi_exit:3
+    6 L       6   100   +22.7     +136      +1    17    2   0.1     1   -9.3  xp_lock:4 xp_trail:1 nfi_exit:1
+    4 L       4   100   +42.5     +170     +21     0    1   0.0     0   -0.7  nfi_exit:3 xp_trail:1
+   47 L       3   100   +63.4     +190     +32     0    1   0.1     1   -5.0  nfi_exit:3
+   42 L       5    80   +41.6     +208      -2     0    1   0.1     0   -2.8  xp_lock:2 nfi_exit:2 xp_trail:1
+   41 L       5   100   +43.5     +218      +2     0    1   0.0     0   -4.3  nfi_exit:2 xp_lock:2 xp_trail:1
+  542 S       2   100  +114.4     +229     +60     0    1   0.2     0   -9.5  nfi_exit:2
+  120 L      15    87   +15.5     +232      -1    13    2   0.2     2   -8.5  xp_trail:9 xp_lock:6
+    3 L       4    75   +62.7     +251      -3    25    2   0.0     0   -7.7  nfi_exit:2 xp_lock:1 xp_trail:1
+    2 L       8    75   +34.0     +272      -6     0    1   0.0     0   -2.5  nfi_exit:4 xp_lock:3 xp_trail:1
+  562 S      42    76    +7.2     +304    -169     5    2   0.3    49  -10.2  xp_trail:19 xp_lock:12 nfi_exit:8 still_open:2 doom:1
+   44 L       2   100  +204.8     +410     +94     0    1   0.1     0   -4.4  nfi_exit:2
+   63 L      14    64   +33.7     +472      -5     7    2   0.0     1  -15.9  nfi_exit:7 xp_lock:5 xp_trail:2
+  103 L       3   100  +159.2     +478    +111     0    1   0.0     0   -3.5  nfi_exit:3
+    1 L       3   100  +176.2     +528     +72    33    2   0.0     0   -9.8  nfi_exit:3
+   64 L      24    88   +25.3     +606      -2    12    2   0.1     3   -9.4  xp_trail:9 nfi_exit:9 xp_lock:6
+  605 S      21   100   +31.9     +671     +10     5    2   0.1     3   -7.8  nfi_exit:21
+  143 L      11    73   +64.1     +705     -33    18    2   0.0     2   -9.4  nfi_exit:6 xp_lock:5
+  142 L      22    77   +47.4    +1043     -13     0    1   0.1     1   -7.8  xp_lock:8 nfi_exit:7 xp_trail:7
+  171 L      38    95   +38.4    +1459     -22     8    4   0.2    13   -8.3  nfi_exit:23 xp_trail:12 xp_lock:3
+  141 L      27    89   +62.6    +1690     -21     0    1   0.1     1   -6.9  nfi_exit:14 xp_trail:7 xp_lock:6
+  669 S      85    88   +24.4    +2076    -500     2    2   0.2    23  -19.5  nfi_exit:48 xp_trail:18 xp_lock:16 stale/abandon:3
+  145 L      21    81  +131.4    +2760     -13     0    1   0.0     0   -2.7  xp_lock:7 nfi_exit:7 xp_trail:7
+
+== entry above average (averaging up): 2
+   ON_HL_20250801-20251201 AAVE S tag 669 2025-10-15 20:35 +7.5 exit_xp_lock ( 669) at 234.37 vs avg 237.26 (grind_1_entry)
+   ON_HL_20250401-20250801 DOGE S tag 605 2025-07-05 06:00 +16.1 exit_short_rapid_rpd_6 ( 605 ) at 0.16369 vs avg 0.16421 (grind_1_entry)
+
+== gave back >=1% then loss, no E1 exit: 6
+   ON_HL_20260401-20260805 ETH S tag 669 2026-06-26 02:15 -500.3 exit_bad_trade_abandon_14d ( 669 ) best +1.6%
+   ON_HL_20260401-20260805 XRP S tag 669 2026-06-28 22:55 -296.7 exit_bad_trade_abandon_23d ( 669 ) best +1.3%
+   ON_HL_20250801-20251201 SUI S tag 562 2025-08-06 01:30 -169.2 exit_short_rebuy_stoploss_doom_m ( 562 ) best +5.6%
+   ON_HL_20260401-20260805 ZEC S tag 562 2026-07-29 03:35 -129.1 force_exit best +4.8%
+   ON_HL_20250401-20250801 VIRTUAL L tag 173 2025-07-23 09:35 -588.9 exit_long_scalp_stoploss_doom_m ( 173 ) best +2.2%
+   ON_HL_20250401-20250801 FARTCOIN L tag 173 2025-07-23 19:20 -610.6 exit_long_scalp_stoploss_doom_m ( 173 ) best +2.0%
+
+== stopped after DCA (extra stake bought): 5
+   ON_HL_20260401-20260805 ETH S tag 669 2026-06-26 02:15 -500.3 exit_bad_trade_abandon_14d ( 669 ) 2 entries, extra stake 153
+   ON_HL_20250801-20251201 SUI S tag 562 2025-08-06 01:30 -169.2 exit_short_rebuy_stoploss_doom_m ( 562 ) 2 entries, extra stake 830
+   ON_HL_20250401-20250801 ADA L tag 173 2025-05-23 18:55 -556.4 exit_long_scalp_stoploss_doom_m ( 173 ) 2 entries, extra stake 142
+   ON_HL_20250401-20250801 VIRTUAL L tag 173 2025-07-23 09:35 -588.9 exit_long_scalp_stoploss_doom_m ( 173 ) 4 entries, extra stake 448
+   ON_HL_20250401-20250801 FARTCOIN L tag 173 2025-07-23 19:20 -610.6 exit_long_scalp_stoploss_doom_m ( 173 ) 3 entries, extra stake 299
+
+== open > 14 days: 1
+   ON_HL_20260401-20260805 XRP S tag 669 2026-06-28 22:55 -296.7 exit_bad_trade_abandon_23d ( 669 ) 23 d, 1 entries
+
+== still open at block end: 2
+   ON_HL_20260401-20260805 ZEC S tag 562 2026-07-29 03:35 -129.1 force_exit after 7 d, 2 entries
+   ON_HL_20260401-20260805 TRX S tag 562 2026-06-16 14:20 -50.2 force_exit after 49 d, 1 entries

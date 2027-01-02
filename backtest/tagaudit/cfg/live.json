@@ -1,0 +1,44 @@
+{
+ "available_capital": 500,
+ "stoploss": -0.5,
+ "order_types": {
+  "entry": "limit",
+  "exit": "limit",
+  "emergency_exit": "limit",
+  "force_entry": "limit",
+  "force_exit": "limit",
+  "stoploss": "limit",
+  "stoploss_on_exchange": true,
+  "stoploss_on_exchange_interval": 60,
+  "stoploss_on_exchange_limit_ratio": 0.97
+ },
+ "nfi_parameters": {
+  "long_entry_signal_params": {
+   "long_entry_condition_120_enable": false
+  },
+  "futures_mode_leverage": 2.0,
+  "futures_mode_leverage_rebuy_mode": 2.0,
+  "futures_mode_leverage_grind_mode": 2.0,
+  "system_v4_stops_enable": true,
+  "system_v4_stop_threshold_doom_futures": 0.4,
+  "system_v4_stop_threshold_futures_rebuy": 0.4,
+  "system_v4_stop_threshold_rapid_futures": 0.4,
+  "system_v4_stop_threshold_scalp_futures": 0.4,
+  "bad_trade_controller_stale_min_age_days": 14.0,
+  "bad_trade_controller_stale_exit_enable": true
+ },
+ "exit_plus": {
+  "enabled": true,
+  "activation": 0.01,
+  "atr_mult": 1.5,
+  "min_trail": 0.005,
+  "max_trail": 0.02,
+  "tighten": 0.6,
+  "floor": 0.003
+ },
+ "position_adjustment_enable": true,
+ "nfi_advanced_mode": true,
+ "max_open_trades": 6,
+ "stake_amount": "unlimited",
+ "dry_run_wallet": 500
+}
