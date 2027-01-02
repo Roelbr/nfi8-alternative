@@ -69,6 +69,14 @@ ENTRY = {
         ("Close vs EMA 9 × 0.946", c("close"), "<", lambda r, p, h: r["EMA_9"] * 0.946, "more than 5.4 % below the 9-candle average"),
         ("Close vs EMA 20 × 0.960", c("close"), "<", lambda r, p, h: r["EMA_20"] * 0.960, "and 4 % below the 20-candle average"),
     ]),
+    6: ("Condition #6 — Normal mode (long)", [
+        ("RSI (20) falling", c("RSI_20"), "<", lambda r, p, h: p["RSI_20"], "momentum still turning down"),
+        ("RSI (3)", c("RSI_3"), "<", k(46), "short-term weak"),
+        ("Aroon up (14)", c("AROONU_14"), "<", k(25), "no new highs lately"),
+        ("Stochastic RSI K", c("STOCHRSIk_14_14_3_3"), "<", k(20), "short-term oversold"),
+        ("Aroon up (14), 15m", c("AROONU_14_15m"), "<", k(50), "also weak on 15 minutes"),
+        ("Close vs SMA 16 × 0.960", c("close"), "<", lambda r, p, h: r["SMA_16"] * 0.960, "more than 4 % below its 16-candle average"),
+    ]),
     63: ("Condition #63 — Rebuy mode (long)", [
         ("RSI (3)", c("RSI_3"), "<", k(50), "short-term momentum down"),
         ("Aroon up (14)", c("AROONU_14"), "<", k(25), "no new highs lately"),

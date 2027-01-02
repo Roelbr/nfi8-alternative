@@ -3,9 +3,9 @@ hide:
   - toc
 ---
 
-# Trade log
+# Trade log · dry run 2026-12
 
-Every trade of the bot, with the same structure: why it was taken, the market, how it went, how it ended and what could be better. The bot runs in **dry-run** (paper money) on Hyperliquid futures.
+Every trade of the dry-run bot (paper money on Hyperliquid futures, 10 000 USDC wallet), from 3 December 2026 until I paused it on 1 January 2027 at 10:48 CET to go live. Trades still open then never closed; their duration is counted up to the pause. The live trades are in [the live log](live/index.md).
 
 | Trades | Won | Total (USDC) | Average | Best | Worst | Doom stops | Open now |
 |---|---|---|---|---|---|---|---|
@@ -21,8 +21,8 @@ Every trade of the bot, with the same structure: why it was taken, the market, h
 
 | Coin | # | Side | Mode (tag) | Opened (UTC) | Duration | Result | USDC | Exit |
 |---|---|---|---|---|---|---|---|---|
-| <img class="tl-icon" src="../assets/coins/LINK.svg" alt=""> [LINK](035-link.md) | 35 | short (2x) | Scalp mode (669) | 01 Jan 01:20 | 9.6 h | open | <span class="neg">–</span> | open |
-| <img class="tl-icon" src="../assets/coins/VVV.svg" alt=""> [VVV](034-vvv.md) | 34 | long (1x) | Scalp mode (173) | 31 Dec 10:20 | 24.6 h | open | <span class="neg">–</span> | open |
+| <img class="tl-icon" src="../assets/coins/LINK.svg" alt=""> [LINK](035-link.md) | 35 | short (2x) | Scalp mode (669) | 01 Jan 01:20 | 8.5 h | open | <span class="neg">–</span> | open |
+| <img class="tl-icon" src="../assets/coins/VVV.svg" alt=""> [VVV](034-vvv.md) | 34 | long (1x) | Scalp mode (173) | 31 Dec 10:20 | 23.5 h | open | <span class="neg">–</span> | open |
 | <img class="tl-icon" src="../assets/coins/BANANA.svg" alt=""> [BANANA](033-banana.md) | 33 | long (1x) | Normal mode (1) | 30 Dec 21:23 | 7.8 h | +1.0 % | <span class="pos">+13.38</span> | Profit trail (band 1) |
 | <img class="tl-icon" src="../assets/coins/ENA.svg" alt=""> [ENA](032-ena.md) | 32 | short (2x) | Scalp mode (669) | 29 Dec 17:50 | 1.1 h | +1.1 % | <span class="pos">+27.13</span> | Profit trail (band 1) |
 | <img class="tl-icon" src="../assets/coins/FOGO.svg" alt=""> [FOGO](031-fogo.md) | 31 | long (1x) | Scalp mode (163) | 29 Dec 15:40 | 10 min | +0.1 % | <span class="pos">+1.72</span> | Profit trail (band 0) |

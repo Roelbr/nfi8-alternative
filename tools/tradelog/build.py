@@ -397,16 +397,23 @@ def evaluation(f):
     return obs, ideas
 
 
+SET = {"label": "dry-run (paper money)", "icons": "../", "now": None}
+
+
+def now_or_frozen():
+    return SET["now"] if SET["now"] is not None else pd.Timestamp.now(tz="UTC")
+
+
 def page(f, notes):
     mode, what = mode_of(f["tags"][0]) if f["tags"] else ("Unknown mode", "")
     title, meaning = explain_exit(f["exit_reason"] or "") if not f["is_open"] else ("Still open", "The trade is still open.")
-    icon = f'<img class="tl-icon-lg" src="../../assets/coins/{f["coin"]}.svg" alt="">'
+    icon = f'<img class="tl-icon-lg" src="../{SET["icons"]}assets/coins/{f["coin"]}.svg" alt="">'
     res = "open" if f["is_open"] else f"{f['profit_abs']:+.2f} USDC"
     L = [f'# {icon} {f["coin"]} {f["side"]} · {res}', "",
-         f'*Trade {f["id"]} · tag {" ".join(map(str, f["tags"]))} · {mode} · {f["leverage"]:.0f}x · dry-run (paper money)*', ""]
+         f'*Trade {f["id"]} · tag {" ".join(map(str, f["tags"]))} · {mode} · {f["leverage"]:.0f}x · {SET["label"]}*', ""]
     price_move = (f["profit_pct"] / f["leverage"]) if (f["profit_pct"] is not None and f["leverage"]) else None
     L += ["| Result | Price move | On stake | Duration | Exit |", "|---|---|---|---|---|",
-          f"| {res} | {pct(price_move)} | {pct(f['profit_pct'])} | {dur(f['open'], f['close'] or pd.Timestamp.now(tz='UTC'))} | {title} |", ""]
+          f"| {res} | {pct(price_move)} | {pct(f['profit_pct'])} | {dur(f['open'], f['close'] or now_or_frozen())} | {title} |", ""]
     L += ['<div class="tl-figure">', svg_chart(f),
           '<p class="tl-legend"><span class="dot"></span> entry &nbsp; <span class="sq"></span> exit &nbsp; <span class="band"></span> trade open</p></div>', ""]
 
@@ -494,9 +501,7 @@ def index(facts):
     avg_move = sum((f["profit_pct"] or 0) / f["leverage"] for f in closed) / n
     secs = [(pd.Timestamp(f["close"]) - pd.Timestamp(f["open"])).total_seconds() for f in closed]
     avg_dur = dur(pd.Timestamp(0, tz="UTC"), pd.Timestamp(0, tz="UTC") + pd.Timedelta(seconds=sum(secs) / n)) if secs else "–"
-    L = ["---", "hide:", "  - toc", "---", "", "# Trade log", "",
-         "Every trade of the bot, with the same structure: why it was taken, the market, how it went, how it ended and"
-         " what could be better. The bot runs in **dry-run** (paper money) on Hyperliquid futures.", "",
+    L = ["---", "hide:", "  - toc", "---", "", f"# {SET['title']}", "", SET["intro"], "",
          "| Trades | Won | Total (USDC) | Average | Best | Worst | Doom stops | Open now |", "|---|---|---|---|---|---|---|---|",
          f"| {len(closed)} | {len(wins)} ({100 * len(wins) / n:.0f} %) | {tot:+.2f} | {tot / n:+.2f} |"
          f" {max((f['profit_abs'] for f in closed), default=0):+.2f} | {min((f['profit_abs'] for f in closed), default=0):+.2f} | {len(doom)} | {len(opn)} |", "",
@@ -511,21 +516,44 @@ def index(facts):
         res = "open" if f["is_open"] else pct((f["profit_pct"] or 0) / f["leverage"])
         usdc = "–" if f["is_open"] else f"{f['profit_abs']:+.2f}"
         cls = "pos" if (f["profit_abs"] or 0) > 0 else "neg"
-        L.append(f'| <img class="tl-icon" src="../assets/coins/{f["coin"]}.svg" alt=""> [{f["coin"]}]({f["id"]:03d}-{f["coin"].lower()}.md) | {f["id"]} '
+        L.append(f'| <img class="tl-icon" src="{SET["icons"]}assets/coins/{f["coin"]}.svg" alt=""> [{f["coin"]}]({f["id"]:03d}-{f["coin"].lower()}.md) | {f["id"]} '
                  f'| {f["side"]} ({f["leverage"]:g}x) | {mode.replace(" (short)", "")} ({" ".join(map(str, f["tags"]))}) | {when(f["open"])} '
-                 f'| {dur(f["open"], f["close"] or pd.Timestamp.now(tz="UTC"))} | {res} | <span class="{cls}">{usdc}</span> | {title} |')
+                 f'| {dur(f["open"], f["close"] or now_or_frozen())} | {res} | <span class="{cls}">{usdc}</span> | {title} |')
     L += ["", "</div>", "", "*Result = price move against the average entry; USDC = profit on the stake at the trade's leverage, after fees.*", ""]
     return "\n".join(L)
+
+
+SETS = {
+    # the live bot (real money) since 2027-01-01
+    "live": {"sub": "live", "label": "live (real money)", "icons": "../../", "now": None,
+             "title": "Trade log · live",
+             "intro": "Every trade of the live bot (NFI8-live, real money on Hyperliquid futures, 500 USDC, since 1 January"
+                      " 2027), with the same structure: why it was taken, the market, how it went, how it ended and what"
+                      " could be better. The dry run before it has its own log: [dry run 2026-12](../index.md)."},
+    # the dry-run bot, paused 2027-01-01 10:48 CET; its last three trades stay open
+    "paper": {"sub": "", "label": "dry-run (paper money)", "icons": "../", "now": pd.Timestamp("2027-01-01 09:48", tz="UTC"),
+              "title": "Trade log · dry run 2026-12",
+              "intro": "Every trade of the dry-run bot (paper money on Hyperliquid futures, 10 000 USDC wallet), from"
+                       " 3 December 2026 until I paused it on 1 January 2027 at 10:48 CET to go live. Trades still open"
+                       " then never closed; their duration is counted up to the pause. The live trades are in"
+                       " [the live log](live/index.md)."},
+}
 
 
 def main():
     db, ddir, inddir, root = sys.argv[1:5]
     force = "--force" in sys.argv
+    name = sys.argv[sys.argv.index("--set") + 1] if "--set" in sys.argv else "paper"
+    SET.update(SETS[name])
     root = Path(root)
-    fdir, pdir, ndir = root / "data" / "tradelog", root / "docs" / "tradelog", root / "tools" / "tradelog" / "notes"
+    sub = SET["sub"]
+    fdir = root / "data" / "tradelog" / sub
+    pdir = root / "docs" / "tradelog" / sub
+    ndir = root / "tools" / "tradelog" / "notes" / sub
     fdir.mkdir(parents=True, exist_ok=True)
     pdir.mkdir(parents=True, exist_ok=True)
-    for t in trades_from_db(db):
+    # db "-": no database, only re-render the pages from the stored facts (the paused dry run)
+    for t in (trades_from_db(db) if db != "-" else []):
         fp = fdir / f"{t['id']:03d}.json"
         if fp.exists() and not t["is_open"] and not force and not json.loads(fp.read_text()).get("is_open"):
             continue

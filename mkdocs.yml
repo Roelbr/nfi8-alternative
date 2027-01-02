@@ -38,7 +38,9 @@ nav:
   - Changes from default NFI8: changes-from-default.md
   - Decision log: decisions.md
   - Backtest register: backtests.md
-  - Trade log: tradelog/index.md
+  - Trade log:
+      - Live (real money): tradelog/live/index.md
+      - Dry run 2026-12 (paper): tradelog/index.md
   - Studies:
       - 2026-12-04 Risk rules, S6 and variant D: studies/2026-12-04-risk-rules.md
       - 2026-12-04 Trend bot next to NFI8: studies/2026-12-04-trend-bot.md

@@ -20,3 +20,10 @@ How it works:
 
 Entry rules and exit names are explained in `rules.py`; a tag that is not described there gets a
 placeholder until it is added.
+
+## Live and dry run (since 2027-01-01)
+
+`run.sh` reads the live bot's database (`NFI8-live-tradesv3.sqlite`) and writes
+`data/tradelog/live/`, `docs/tradelog/live/`, with notes in `notes/live/<id>.md`. The paused
+dry run (trades 1-35, 2026-12-03 .. 2027-01-01) stays in `data/tradelog/` and `docs/tradelog/`;
+`build.py - - - <repo> --set paper` only re-renders it, with open durations frozen at the pause.
